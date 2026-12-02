@@ -43,7 +43,7 @@ Baseline commit: `8411939` (2026-10-19).
 | City `<title>` | `Saxofonista en {city} para bodas \| Benito González Sax` |
 | City H1 (`heroTitle`) | `Saxofonista para bodas en {city}` |
 | ES city `introTitle` | `Saxofonista en directo para bodas en {city}` |
-| EN city `introTitle` | `Live saxophone for weddings and events` |
+| EN city `introTitle` | `Live saxophone for weddings in {city}` (owner decision 2026-12-02: keep the city, avoid one identical heading on 17 pages) |
 | `LandingAbout.astro` | file as of `e57ce0d` (visible once, pre-#60) |
 | `LandingBio.astro` | file as of `8411939` |
 | Section order | Hero, About, Bio, EventServices, Services, AnswerBlock, Videos, Repertoire, … |

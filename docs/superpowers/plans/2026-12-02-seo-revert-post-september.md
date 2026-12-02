@@ -75,7 +75,7 @@ Delete `titleSuffix` and the fallback `title` chain; set `title: \`Saxofonista e
 
 - [ ] **Step 2: Edit price FAQ and EN intro**
 
-`priceAnswer` starts with `${location.faqVariants.price} ` then the existing text. `landingPagesEn.ts` city `introTitle: 'Live saxophone for weddings and events'`.
+`priceAnswer` starts with `${location.faqVariants.price} ` then the existing text. `landingPagesEn.ts` city `introTitle` = `Live saxophone for weddings in ${place}`.
 
 - [ ] **Step 3: Build and assert**
 
@@ -91,7 +91,7 @@ assert t(m)=='Saxofonista en Madrid para bodas | Benito González Sax', t(m)
 assert 'Saxofonista para bodas en Madrid' in html.unescape(re.sub('<[^>]+>','',re.search(r'<h1[^>]*>(.*?)</h1>',m,re.S).group(1)))
 assert 'SAXOFONISTA EN DIRECTO PARA BODAS EN MADRID' in m.upper()
 home=g('dist/index.html'); assert 'Saxo para bodas para momentos' in home
-en=g('dist/en/saxophonist-madrid/index.html'); assert 'Live saxophone for weddings and events' in en
+en=g('dist/en/saxophonist-madrid/index.html'); assert 'Live saxophone for weddings in Madrid' in en
 print('task2 ok')
 EOF
 ```
