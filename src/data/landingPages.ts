@@ -594,7 +594,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
   const priceQuestion = `¿Cuánto cuesta contratar a un saxofonista para una boda en ${location.city}?`;
   const fitQuestion = `¿Es apropiado tocar el saxofón en una boda en ${location.city}?`;
   const serviceIncludesAnswer = `En ${location.city}, el servicio puede incluir ceremonia, cóctel, banquete, barra libre, entrada al banquete y formato Saxo + DJ, según el tipo de celebración, el lugar y el ambiente que queráis crear. La propuesta se adapta bien tanto a bodas en ${location.venueStyle} como a celebraciones donde cada momento del día necesita una energía distinta.`;
-  const priceAnswer = `${buildPriceEstimateSentence(priceRows, location.city)} En ${location.city}, el precio final depende del estilo de la boda, del tipo de espacio y de cómo se reparta la actuación entre ceremonia, cóctel, banquete o fiesta. Si compartís fecha, lugar y momentos de actuación, se puede preparar una propuesta realista para ${location.city}.`;
+  const priceAnswer = `${location.faqVariants.price} ${buildPriceEstimateSentence(priceRows, location.city)} Si compartís fecha, lugar y momentos de actuación, se puede preparar una propuesta realista para ${location.city}.`;
   const fitAnswer = `${location.faqVariants.fit} En ${location.city}, donde muchas bodas se viven con un ritmo muy marcado por el espacio, el cóctel y la fiesta final, el saxo aporta elegancia al principio y más presencia cuando el ambiente pide subir la energía.`;
   const travelAnswer = location.faqVariants.travel;
   const timingAnswer = location.faqVariants.timing;
@@ -1187,20 +1187,13 @@ const buildProbodaReferral = (location: LocationEntry): ProbodaReferral | undefi
 export const buildCityPageData = (location: LocationEntry): LandingPageData => {
   const recommendedSuppliers = getRecommendedSuppliersForLocation(location);
   const priceRows = getPriceRows(location);
-  const { min } = priceRange(priceRows);
-  const titleSuffix = ` | Desde ${euros(min)}`;
-  // Keep the price inside Google's ~60-char title cut: drop "y eventos" first, then "para bodas".
-  const title =
-    [`Saxofonista para bodas y eventos en ${location.city}`, `Saxofonista para bodas en ${location.city}`]
-      .map((head) => head + titleSuffix)
-      .find((candidate) => candidate.length <= 60) ?? `Saxofonista en ${location.city}${titleSuffix}`;
 
   return {
     type: 'city',
-    title,
+    title: `Saxofonista en ${location.city} para bodas | Benito González Sax`,
     description: `Saxofonista en directo para bodas y eventos en ${location.city}. Ceremonia desde ${euros(priceOf(priceRows, 'ceremonia').basic)}, cóctel ${euros(priceOf(priceRows, 'coctel').basic)} y boda completa ${euros(priceOf(priceRows, 'bodaCompleta').basic)}. Vídeos reales y 5★ en Google.`,
     canonicalPath: `/${location.slug}`,
-    heroTitle: `Saxofonista para bodas y eventos en ${location.city}`,
+    heroTitle: `Saxofonista para bodas en ${location.city}`,
     heroLabel:
       location.city === location.province
         ? `${location.city}, Provincia de ${location.province}`
@@ -1212,7 +1205,7 @@ export const buildCityPageData = (location: LocationEntry): LandingPageData => {
     primaryCtaHref: '#contacto',
     secondaryCtaLabel: 'Ver vídeos',
     secondaryCtaHref: '#videos',
-    introTitle: `Saxofonista profesional en ${location.city}`,
+    introTitle: `Saxofonista en directo para bodas en ${location.city}`,
     introParagraphs: buildDifferentiatedIntroParagraphs(location),
     trustPoints: buildCityTrustPoints(location),
     serviceTitle: `Que servicios cubre un saxofonista para bodas en ${location.city}`,

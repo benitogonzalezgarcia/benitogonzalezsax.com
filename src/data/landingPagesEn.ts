@@ -824,7 +824,7 @@ export const buildEnglishCityPageData = (location: LocationEntry): LandingPageDa
     primaryCtaHref: '#contact',
     secondaryCtaLabel: 'Watch videos',
     secondaryCtaHref: '#videos',
-    introTitle: `Professional saxophonist in ${place}`,
+    introTitle: 'Live saxophone for weddings and events',
     introParagraphs: buildCityIntroParagraphs(location),
     trustPoints: buildCityTrustPoints(location),
     eventServicesEyebrow: 'Services',
