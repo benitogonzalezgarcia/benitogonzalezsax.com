@@ -1,5 +1,4 @@
-import { BUSINESS, PROBODA_URL, absoluteUrl, buildWhatsAppHref } from '../lib/site';
-import { slugify } from '../lib/typography';
+import { BUSINESS, absoluteUrl, buildWhatsAppHref } from '../lib/site';
 import type { LocationEntry } from './locations';
 import { euros, getPriceRows, priceOf, priceRange, type PriceRow } from './prices';
 import { getLaunchedLocations, placeWithProvince } from './locations';
@@ -121,14 +120,6 @@ export interface LandingPageData {
   recommendedSuppliersTitle?: string;
   recommendedSuppliersIntro?: string;
   breadcrumb?: { label: string; href: string }[];
-  probodaReferral?: ProbodaReferral;
-}
-
-export interface ProbodaReferral {
-  before: string;
-  anchor: string;
-  after: string;
-  href: string;
 }
 
 const sharedTestimonials: LandingTestimonial[] = [
@@ -594,7 +585,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
   const priceQuestion = `¿Cuánto cuesta contratar a un saxofonista para una boda en ${location.city}?`;
   const fitQuestion = `¿Es apropiado tocar el saxofón en una boda en ${location.city}?`;
   const serviceIncludesAnswer = `En ${location.city}, el servicio puede incluir ceremonia, cóctel, banquete, barra libre, entrada al banquete y formato Saxo + DJ, según el tipo de celebración, el lugar y el ambiente que queráis crear. La propuesta se adapta bien tanto a bodas en ${location.venueStyle} como a celebraciones donde cada momento del día necesita una energía distinta.`;
-  const priceAnswer = `${buildPriceEstimateSentence(priceRows, location.city)} En ${location.city}, el precio final depende del estilo de la boda, del tipo de espacio y de cómo se reparta la actuación entre ceremonia, cóctel, banquete o fiesta. Si compartís fecha, lugar y momentos de actuación, se puede preparar una propuesta realista para ${location.city}.`;
+  const priceAnswer = `${location.faqVariants.price} ${buildPriceEstimateSentence(priceRows, location.city)} Si compartís fecha, lugar y momentos de actuación, se puede preparar una propuesta realista para ${location.city}.`;
   const fitAnswer = `${location.faqVariants.fit} En ${location.city}, donde muchas bodas se viven con un ritmo muy marcado por el espacio, el cóctel y la fiesta final, el saxo aporta elegancia al principio y más presencia cuando el ambiente pide subir la energía.`;
   const travelAnswer = location.faqVariants.travel;
   const timingAnswer = location.faqVariants.timing;
@@ -1164,43 +1155,16 @@ export const buildHomePageData = (): LandingPageData => ({
   ),
 });
 
-// Anchor text deliberately varies per city.
-const probodaReferralCopy: Record<string, [before: string, anchor: string, after: string]> = {
-  alicante: ['Si no tengo disponibilidad puedes ver mi lista de ', 'saxofonistas recomendados en Alicante', ' en mi página Proboda.'],
-  valencia: ['¿Ya tengo tu fecha ocupada? En mi página Proboda puedes comparar ', 'otros saxofonistas para bodas en Valencia', ' y pedir presupuesto a los que estén libres.'],
-  madrid: ['Si tu fecha ya está reservada, consulta los ', 'saxofonistas de Madrid', ' que recomiendo en mi página Proboda.'],
-  sevilla: ['¿No tengo hueco para tu boda? Echa un vistazo a estos ', 'saxofonistas para bodas en Sevilla', ' en mi página Proboda.'],
-  barcelona: ['Si no estoy disponible ese día, en mi página Proboda tienes más ', 'saxofonistas en Barcelona', ' para comparar.'],
-  murcia: ['Si ya tengo la fecha cubierta, puedes contactar con ', 'otros saxofonistas en Murcia', ' a través de mi página Proboda.'],
-  cordoba: ['¿Fecha ocupada? En mi página Proboda encontrarás ', 'saxofonistas disponibles en Córdoba', ' para tu boda.'],
-  granada: ['Si no tengo disponibilidad para tu boda en Granada, puedes buscar otros saxofonistas en mi página de ', 'Proboda', '.'],
-};
-
-const buildProbodaReferral = (location: LocationEntry): ProbodaReferral | undefined => {
-  const citySlug = slugify(location.city);
-  const copy = probodaReferralCopy[citySlug];
-  if (!copy) return undefined;
-  const [before, anchor, after] = copy;
-  return { before, anchor, after, href: `${PROBODA_URL}/saxofonista-para-bodas/${citySlug}` };
-};
-
 export const buildCityPageData = (location: LocationEntry): LandingPageData => {
   const recommendedSuppliers = getRecommendedSuppliersForLocation(location);
   const priceRows = getPriceRows(location);
-  const { min } = priceRange(priceRows);
-  const titleSuffix = ` | Desde ${euros(min)}`;
-  // Keep the price inside Google's ~60-char title cut: drop "y eventos" first, then "para bodas".
-  const title =
-    [`Saxofonista para bodas y eventos en ${location.city}`, `Saxofonista para bodas en ${location.city}`]
-      .map((head) => head + titleSuffix)
-      .find((candidate) => candidate.length <= 60) ?? `Saxofonista en ${location.city}${titleSuffix}`;
 
   return {
     type: 'city',
-    title,
+    title: `Saxofonista en ${location.city} para bodas | Benito González Sax`,
     description: `Saxofonista en directo para bodas y eventos en ${location.city}. Ceremonia desde ${euros(priceOf(priceRows, 'ceremonia').basic)}, cóctel ${euros(priceOf(priceRows, 'coctel').basic)} y boda completa ${euros(priceOf(priceRows, 'bodaCompleta').basic)}. Vídeos reales y 5★ en Google.`,
     canonicalPath: `/${location.slug}`,
-    heroTitle: `Saxofonista para bodas y eventos en ${location.city}`,
+    heroTitle: `Saxofonista para bodas en ${location.city}`,
     heroLabel:
       location.city === location.province
         ? `${location.city}, Provincia de ${location.province}`
@@ -1212,7 +1176,7 @@ export const buildCityPageData = (location: LocationEntry): LandingPageData => {
     primaryCtaHref: '#contacto',
     secondaryCtaLabel: 'Ver vídeos',
     secondaryCtaHref: '#videos',
-    introTitle: `Saxofonista profesional en ${location.city}`,
+    introTitle: `Saxofonista en directo para bodas en ${location.city}`,
     introParagraphs: buildDifferentiatedIntroParagraphs(location),
     trustPoints: buildCityTrustPoints(location),
     serviceTitle: `Que servicios cubre un saxofonista para bodas en ${location.city}`,
@@ -1276,6 +1240,5 @@ export const buildCityPageData = (location: LocationEntry): LandingPageData => {
         href: `/${location.slug}`,
       },
     ],
-    probodaReferral: buildProbodaReferral(location),
   };
 };
