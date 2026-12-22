@@ -2,7 +2,7 @@ export const es = {
   meta: {
     title: 'Saxofonista para bodas | Benito González Sax',
     description:
-      'Saxofonista para bodas en España, Murcia, Alicante, Madrid y otras capitales de provincia.',
+      'Saxofonista para bodas en España, Murcia y otras capitales de provincia.',
   },
   nav: {
     home: {
@@ -40,9 +40,9 @@ export const es = {
   hero: {
     title: 'Saxofonista para bodas y eventos',
     subtitle:
-      'Benito González Sax, saxofonista profesional para bodas, eventos y celebraciones en Murcia, Alicante y toda España.',
+      'Benito González Sax, saxofonista profesional para bodas, eventos y celebraciones en Murcia y toda España.',
     description:
-      'Saxofonista profesional para bodas, eventos y celebraciones en Murcia, Alicante y toda España.',
+      'Saxofonista profesional para bodas, eventos y celebraciones en Murcia y toda España.',
     contactButton: 'Contactar',
     galleryButton: 'Ver galería',
     contactAriaLabel: 'Ir a la sección de contacto',

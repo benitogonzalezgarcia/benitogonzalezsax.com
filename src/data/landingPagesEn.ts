@@ -617,7 +617,7 @@ const buildHomeFaqs = (): LandingFaq[] => [
   {
     question: 'Which areas do you cover?',
     answer:
-      'Benito is available for weddings and events in Murcia, Alicante, Madrid, Valencia, Barcelona, Seville, Malaga, Zaragoza, Palma, Valladolid and other provinces in mainland Spain and the Balearic Islands.',
+      'Benito is available for weddings and events in provincial capitals across mainland Spain and the Balearic Islands. The cities section links to the page for each area.',
   },
   {
     question: 'How do we request a quote?',

@@ -2,7 +2,7 @@ export const en = {
   meta: {
     title: 'Benito González - Saxophonist for events',
     description:
-      'Benito González García - Professional saxophonist for weddings, events and celebrations in Murcia, Alicante and throughout Spain.',
+      'Benito González García - Professional saxophonist for weddings, events and celebrations in Murcia and throughout Spain.',
   },
   nav: {
     home: {
@@ -41,7 +41,7 @@ export const en = {
     title: 'Saxophone player for weddings and events',
     subtitle: 'Benito Gonzalez Sax saxophonist specialized in weddings and events',
     description:
-      'Professional saxophonist for weddings, events and celebrations in Murcia, Alicante and throughout Spain.',
+      'Professional saxophonist for weddings, events and celebrations in Murcia and throughout Spain.',
     contactButton: 'Contact',
     galleryButton: 'View gallery',
     contactAriaLabel: 'Go to contact section',
