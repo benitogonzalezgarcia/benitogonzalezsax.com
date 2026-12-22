@@ -28,51 +28,90 @@ const t = useTranslations(getLangFromUrl(Astro.url));
             <h3 class="font-segmentA text-[2rem] font-bold uppercase tracking-[0.08em] text-primary md:text-[2.2rem]">
               {stripSegmentAAccents(category.title)}
             </h3>
-            <ul class="mt-5 space-y-3 text-base leading-7 text-gray-700">
-              {category.songs.map((song) => (
-                <li class="flex gap-3">
-                  <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent"></span>
-                  <span>{song}</span>
-                </li>
-              ))}
-            </ul>
+            {category.description && (
+              <p class="mt-5 text-base leading-7 text-gray-700">{category.description}</p>
+            )}
+            {category.songs.length > 0 && (
+              <ul class="mt-5 space-y-3 text-base leading-7 text-gray-700">
+                {category.songs.map((song) => (
+                  <li class="flex gap-3">
+                    <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent"></span>
+                    <span>{song}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </article>
         ))}
       </div>
 
-      <div class="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p class="max-w-2xl text-sm leading-6 text-gray-500">
-          {t.landing.repertoire.downloadNote}
-        </p>
-        <a
-          href={page.repertoireDownloadHref}
-          target="_blank"
-          rel="noreferrer"
-          class="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 py-3 text-[0.82rem] font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-primary/90"
-        >
-          {page.repertoireDownloadLabel}
-        </a>
-      </div>
-
-      <div class="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-        {page.repertoirePreviewImages.map((imageSrc, index) => (
+      {page.repertoireClosing ? (
+        <div class="mt-10 flex flex-col items-start gap-6">
+          <p class="max-w-2xl text-lg leading-8 text-gray-700">{page.repertoireClosing}</p>
           <a
-            href={imageSrc}
+            href={page.whatsappHref}
             target="_blank"
             rel="noreferrer"
-            class="block aspect-[794/1123] overflow-hidden rounded-[1.5rem] border border-gray-200 bg-gray-50 shadow-sm transition hover:-translate-y-1 hover:border-accent"
+            class="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 py-3 text-[0.82rem] font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-primary/90"
           >
-            <img
-              src={imageSrc}
-              alt={`${t.landing.repertoire.previewAlt} ${index + 1}`}
-              width="794"
-              height="1123"
-              class="h-full w-full object-cover"
-              loading="lazy"
-            />
+            {t.landing.repertoire.whatsappLabel}
           </a>
-        ))}
-      </div>
+          <div class="flex flex-wrap gap-x-6 gap-y-3">
+            <a
+              href={page.repertoireDownloadHref}
+              target="_blank"
+              rel="noreferrer"
+              class="text-sm font-semibold text-primary underline decoration-accent decoration-2 underline-offset-4"
+            >
+              {page.repertoireDownloadLabel}
+            </a>
+            {page.repertoireLink && (
+              <a
+                href={page.repertoireLink.href}
+                class="text-sm font-semibold text-primary underline decoration-accent decoration-2 underline-offset-4"
+              >
+                {page.repertoireLink.label}
+              </a>
+            )}
+          </div>
+        </div>
+      ) : (
+        <div class="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p class="max-w-2xl text-sm leading-6 text-gray-500">
+            {t.landing.repertoire.downloadNote}
+          </p>
+          <a
+            href={page.repertoireDownloadHref}
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 py-3 text-[0.82rem] font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-primary/90"
+          >
+            {page.repertoireDownloadLabel}
+          </a>
+        </div>
+      )}
+
+      {page.repertoirePreviewImages.length > 0 && (
+        <div class="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          {page.repertoirePreviewImages.map((imageSrc, index) => (
+            <a
+              href={imageSrc}
+              target="_blank"
+              rel="noreferrer"
+              class="block aspect-[794/1123] overflow-hidden rounded-[1.5rem] border border-gray-200 bg-gray-50 shadow-sm transition hover:-translate-y-1 hover:border-accent"
+            >
+              <img
+                src={imageSrc}
+                alt={`${t.landing.repertoire.previewAlt} ${index + 1}`}
+                width="794"
+                height="1123"
+                class="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </a>
+          ))}
+        </div>
+      )}
     </div>
   </section>
 </LandingAccordionSection>

@@ -229,6 +229,7 @@ export const es = {
       eyebrow: 'Repertorio',
       downloadNote: 'Si quieres ver la selección completa de canciones, puedes descargar la carta de repertorio en PDF.',
       previewAlt: 'Vista previa del repertorio',
+      whatsappLabel: 'Escribir por WhatsApp',
     },
     packs: {
       eyebrow: 'Precios actualizados',

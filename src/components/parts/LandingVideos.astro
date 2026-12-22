@@ -28,7 +28,7 @@ const t = useTranslations(getLangFromUrl(Astro.url));
         <p class="mt-6 text-lg leading-8 text-gray-700">{page.videosIntro}</p>
       </div>
 
-      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+      <div class:list={['mt-10 grid gap-6', page.videos.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2']}>
         {page.videos.map((video) => {
           const isYouTube = video.platform === 'youtube';
           const isPortrait = !isYouTube || isYouTubeShort(video.url);
@@ -87,6 +87,15 @@ const t = useTranslations(getLangFromUrl(Astro.url));
           );
         })}
       </div>
+
+      {page.videosLink && (
+        <a
+          href={page.videosLink.href}
+          class="mt-10 inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 py-3 text-[0.82rem] font-semibold uppercase tracking-[0.1em] text-white transition hover:bg-primary/90"
+        >
+          {page.videosLink.label}
+        </a>
+      )}
     </div>
   </section>
 </LandingAccordionSection>
