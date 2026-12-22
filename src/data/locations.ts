@@ -8,6 +8,7 @@ export interface CityContent {
   serviceDescription: string;
   // Ceremonia, cóctel, banquete, barra libre.
   moments: [string, string, string, string];
+  extrasIntro: string;
   extras: string[];
   answerBlockIntro: string;
   offer: string;
@@ -22,6 +23,8 @@ export interface CityContent {
     moments: Array<{ title: string; description: string }>;
     closing: string;
   };
+  // Replaces the default booking answer in the FAQs.
+  bookingAnswer?: string;
   videos: Array<{ id: string; title: string; description: string }>;
 }
 
@@ -827,7 +830,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
       travel:
         'Sí. Me desplazo a bodas en Granada capital y zonas cercanas como Motril, Loja y Almuñécar, adaptando desplazamiento, montaje y horarios a cada espacio.',
       timing:
-        'En Granada conviene reservar con antelación, sobre todo en primavera y verano, cuando cármenes y fincas con encanto tienen más demanda.',
+        'En Granada conviene reservar con antelación, sobre todo si os casáis en septiembre, octubre o junio, cuando se celebran más bodas.',
       personalization:
         'Sí. El repertorio y la intensidad del directo se ajustan en Granada al tipo de espacio y al momento que queráis destacar, desde la ceremonia hasta la fiesta final.',
     },
@@ -849,6 +852,8 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'La cena es un buen momento para sorprender: el saxo empieza a sonar desde el fondo y llega hasta la mesa de los novios. Después, un par de canciones para brindar de pie.',
         'En un cortijo caben horas de barra libre, con house y saxo en directo. En un carmen, más recogido, la fiesta se vive a un palmo: menos volumen y la misma intensidad.',
       ],
+      extrasIntro:
+        'Un carmen recogido y un cortijo lleno piden dos maneras de tocar. La clave está en acertar con el tono: íntimo cuando manda la vista y festivo cuando manda la pista.',
       extras: [
         'Repertorio de jazz y baladas para espacios íntimos, y de house para los cortijos.',
         'Coordinación previa con el carmen, el hotel o la finca, porque algunos llevan la música en exclusiva y Benito lo habla con ellos desde el principio.',
@@ -951,6 +956,8 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'Aquí se junta mucha gente: las haciendas pasan de 150 invitados de media. El saxo os abre paso entre las mesas y consigue que las del fondo también se levanten.',
         'La barra libre en una hacienda puede ser larga, y el saxo la acompaña sin repetirse: pop en español, dance y peticiones, siempre de acuerdo con el DJ.',
       ],
+      extrasIntro:
+        'Una boda de patios va cambiando de rincón y de ambiente. El saxo baja la voz junto a la fuente y la sube en una gran hacienda, sin perder nunca la melodía.',
       extras: [
         'Repertorio con piezas para la iglesia, boleros para el patio, y pop y dance para la barra libre.',
         'Coordinación previa con la hacienda, la bodega o el hotel, y con la parroquia si os casáis por la iglesia, para que cada pieza encaje.',
@@ -1030,7 +1037,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
       travel:
         'Sí. Me desplazo a bodas en Cádiz capital y zonas cercanas como Jerez de la Frontera, El Puerto de Santa María y Chiclana de la Frontera, coordinando montaje y horarios con cada espacio.',
       timing:
-        'En Cádiz conviene reservar con antelación, especialmente en primavera y verano, cuando la demanda de bodas junto al mar y en bodegas es más alta.',
+        'En Cádiz conviene reservar con antelación, especialmente para septiembre, octubre y junio, los meses con más bodas en la provincia.',
       personalization:
         'Sí. El repertorio y la intensidad del directo se adaptan en Cádiz al tipo de espacio y al ambiente que queráis crear, desde la ceremonia hasta la barra libre.',
     },
@@ -1054,6 +1061,8 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'En una nave de bodega o en un salón con vistas, la entrada de los novios pide un tema con ritmo. Luego el saxo se cuela entre las mesas y levanta a la primera que le siga.',
         'Hay espacios de playa con la barra libre y la recena ya en el menú. El saxo acompaña al DJ con latino y pop bailable, y vuelve con fuerza después del último bocado.',
       ],
+      extrasIntro:
+        'Casarse entre botas de vino y casarse frente al mar son dos planes muy distintos. En los dos hay un brindis que alargar y una pista que llenar, y ahí entra el saxo.',
       extras: [
         'Repertorio de boleros y son para el vino, y de latino y pop para la pista.',
         'Coordinación previa con la bodega, el cortijo o el espacio de playa, y con el DJ, para que la música encaje de principio a fin.',
@@ -1131,7 +1140,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
       travel:
         'Sí. Me desplazo a bodas en Albacete capital y zonas cercanas como La Roda, Almansa y Hellín, coordinando desplazamiento, montaje y horarios con cada espacio.',
       timing:
-        'En Albacete conviene consultar disponibilidad con tiempo, sobre todo en primavera, verano y sábados de septiembre y octubre, cuando fincas y salones concentran más bodas.',
+        'En Albacete conviene consultar disponibilidad con tiempo, sobre todo para mayo, junio, septiembre y octubre, que son meses con muchas bodas.',
       personalization:
         'Sí. El repertorio y la intensidad del directo se ajustan en Albacete al tipo de espacio y al momento que queráis destacar, desde la ceremonia hasta la barra libre.',
     },
@@ -1154,6 +1163,8 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'Cocina manchega, vino de la tierra y más de cien personas en el salón. La entrada con saxo las pone en pie, y el show las lleva cantando hasta la barra libre.',
         'En muchas fincas el menú incluye barra libre y recena, así que la fiesta va para largo. Saxo y DJ se reparten la noche con house, pop y latino, y un guiño de verbena si lo pedís.',
       ],
+      extrasIntro:
+        'Una boda de finca manchega reúne a mucha gente en un mismo lugar, del jardín a la pista. El saxo acompaña el día entero sin salir de allí, y la fiesta va siempre a más.',
       extras: [
         'Repertorio que empieza suave en las horas de calor y sube a house, pop y latino cuando llega la noche.',
         'Coordinación previa con la finca, el DJ y la organización, sea en un salón de la capital o en la Sierra del Segura, a unos 100 km.',
@@ -1167,7 +1178,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
       transform:
         'En la feria y en las verbenas de la provincia ha tocado para gente de todas las edades, y eso es lo que pide una boda de finca: que bailen abuelos, primos y amigos. Benito se mete entre los invitados, ve qué canción funciona y sube la energía poco a poco. Cuando la noche refresca, ya están todos en la pista.',
       testimonialsTitle: 'Opiniones de parejas y clientes',
-      testimonialsDescription: 'Reseñas reales de bodas, fiestas y eventos en distintas provincias.',
+      testimonialsDescription: 'Reseñas reales de bodas, fiestas y eventos.',
       testimonials: [],
       addGeneralTestimonials: true,
       repertoire: {
@@ -1259,6 +1270,8 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'Entrar en un salón de cientos de personas impone, y con un saxo delante se disfruta. Benito os lleva hasta la mesa y arranca el primer aplauso de todas las demás.',
         'Con tanta gente, la fiesta tiene fuerza desde el principio. Benito toca sobre la música del DJ, con dance y reguetón, y se guarda un tema fuerte para después de la recena.',
       ],
+      extrasIntro:
+        'Iglesia, un banquete grande y una pista con varias generaciones: así son muchas bodas de Jaén. El saxo emociona en el templo y después llega hasta la última mesa.',
       extras: [
         'Repertorio para tres ambientes: la iglesia, el patio y una pista muy grande.',
         'Coordinación previa con la parroquia, el espacio y el DJ, para que el saxo suene donde mejor luce.',
@@ -1338,7 +1351,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
       travel:
         'Sí. Me desplazo a bodas en Huelva capital y zonas cercanas como Punta Umbría, Lepe y El Rompido, coordinando desplazamiento, montaje y horarios con cada espacio.',
       timing:
-        'En Huelva conviene reservar con antelación, sobre todo en primavera y verano, cuando la costa onubense concentra más bodas.',
+        'En Huelva conviene reservar con antelación, sobre todo para septiembre, el mes con más bodas, y también para octubre y junio.',
       personalization:
         'Sí. El repertorio y la intensidad del directo se ajustan en Huelva al tipo de espacio y al ambiente que queráis crear, desde la ceremonia hasta la barra libre.',
     },
@@ -1360,6 +1373,8 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'En una hacienda del interior o en un patio de la capital, el saxo anuncia vuestra entrada y se queda un rato más, para que el brindis se haga bailando.',
         'Latino, reguetón y pop con saxo en vivo y los pies en la pista. En la playa suena a verano; en la sierra, a una noche larga con los tuyos.',
       ],
+      extrasIntro:
+        'En la arena o en la sierra, apetece estar de pie, con una copa y cerca de los demás. El saxo se mueve igual que los invitados, y por eso el baile empieza casi sin avisar.',
       extras: [
         'Repertorio de son y latino para el cóctel, y de reguetón y pop para la barra libre.',
         'Coordinación previa con el chiringuito, la hacienda o la casa rural, y con el DJ, para que la fiesta crezca sin cortes.',
@@ -1473,6 +1488,8 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'En Torre Pacheco acompañó a los novios hasta el salón y en su reseña lo recuerdan como «súper chulo». La misma idea sirve para vuestra entrada, con la canción que más os represente.',
         'Después de cenar, latino, pop y house con el saxo dentro de la pista. Junto a vuestro DJ o con sus bases, aguanta el ritmo hasta que sale la recena.',
       ],
+      extrasIntro:
+        'El cóctel en el jardín es el corazón de muchas bodas murcianas. El saxo empieza suave entre las estaciones de comida y, cuando llega el baile, ya conoce a todos los invitados.',
       extras: [
         'Repertorio que empieza de fondo en el cóctel y acaba con los temas que piden los amigos.',
         'Coordinación previa con vuestro DJ y con la finca, con la ventaja de haber tocado ya en varias de la Región.',
@@ -1582,7 +1599,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
       travel:
         'Sí. Trabajo bodas en Alicante y alrededores, incluyendo zonas como Elche, Benidorm y Altea, coordinando montaje, horarios y necesidades técnicas con cada espacio.',
       timing:
-          'En Alicante conviene reservar pronto, especialmente en temporada alta y en bodas de destino, donde organizadores, espacios y proveedores se cierran con bastante antelación.',
+        'En Alicante hay bodas de mayo a octubre, así que conviene reservar pronto, sobre todo para octubre y septiembre, los meses con más bodas.',
       personalization:
         'Sí. El repertorio y el formato se adaptan a si buscáis una boda más elegante, más mediterránea o con una parte final muy enfocada a la fiesta.',
     },
@@ -1610,6 +1627,8 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'Los novios entran, el saxo da la señal y la carpa se pone en pie. A mitad de cena, otra canción para que nadie se acomode demasiado.',
         'En Villena tocó con un DJ en una fiesta de los 90 y clavó los temas de la década. Esa complicidad es la que lleva a vuestra pista, con remember, dance o lo que más os guste.',
       ],
+      extrasIntro:
+        'Una piscina, una laguna o el mar al fondo: en muchas bodas de Alicante el agua está cerca. El saxo acompaña la tarde con soul y se une al DJ cuando la noche se alarga.',
       extras: [
         'Repertorio de soul y pop clásico para el cóctel, y de dance y remember para la noche.',
         'Coordinación previa con el DJ, para tocar a la vez y no por turnos, y con el hotel o la masía.',
@@ -1624,7 +1643,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'Benito conoce las bodas de aquí: ha tocado en Elche, Mutxamel, Altea y Biar, y sabe leer a la gente que tiene delante. Escucha qué pide el grupo, se sincroniza con el DJ y transforma un cóctel tranquilo en una pista con energía.',
       testimonialsTitle: 'Opiniones de parejas y clientes',
       testimonialsDescription:
-        'Las tres primeras son de celebraciones en Villena, Alicante y Calpe. Las demás, de bodas y eventos en otros lugares.',
+        'Las tres primeras son de celebraciones en Villena, Alicante y Calpe. Las demás, de otras bodas y eventos.',
       testimonials: [
         {
           name: 'Angel Martinez',
@@ -1708,7 +1727,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
       travel:
         'Sí. Trabajo bodas en Almería y zonas cercanas como Roquetas de Mar, El Ejido y Aguadulce, coordinando horarios, montaje y necesidades de sonido con cada espacio.',
       timing:
-        'En Almería conviene consultar disponibilidad con tiempo, especialmente en primavera, verano y fechas con mucha demanda de bodas en espacios exteriores o costeros.',
+        'En Almería conviene consultar disponibilidad con tiempo: septiembre es el mes con más bodas, seguido de octubre y junio.',
       personalization:
         'Sí. El repertorio y la intensidad del directo se adaptan al estilo de la boda, al espacio y a si queréis más protagonismo en ceremonia, cóctel, banquete o barra libre.',
     },
@@ -1732,6 +1751,8 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'Cenar en una terraza ya es media fiesta. El saxo anuncia a los novios, da una vuelta por las mesas y deja a todos con ganas de lo que viene.',
         'En Vera la pareja quería canciones de fiesta y tuvo una hora entera de temazos. Solo o con DJ, ese es el plan: saxo en directo y poca gente sentada.',
       ],
+      extrasIntro:
+        'Terraza, piscina o jardín de hotel: la boda respira al aire libre casi de principio a fin. Bajo el cielo abierto, el saxo tiene que oírse bien y mantener viva la fiesta.',
       extras: [
         'Repertorio de bossa nova para la terraza y de temazos para la pista.',
         'Coordinación previa con el hotel, el cortijo o el restaurante de playa, sobre todo si tiene su propia música.',
@@ -1822,9 +1843,9 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
       fit:
         'Sí. En Barcelona el saxo encaja muy bien en bodas urbanas, de destino y celebraciones premium donde se busca una propuesta elegante, moderna y bien integrada.',
       travel:
-        'Sí. Me desplazo a bodas en Barcelona y zonas cercanas como Sitges, Mataró y Sant Cugat del Vallès, adaptando la propuesta a ciudad, costa o finca.',
+        'Sí. Hablo antes con el espacio y con vuestro organizador, si lo tenéis, para que el saxo encaje en cada momento. Me desplazo a bodas en Barcelona y zonas cercanas como Sitges, Mataró y Sant Cugat del Vallès.',
       timing:
-          'En Barcelona conviene reservar con tiempo, especialmente en temporada alta y en bodas con organizador o espacio premium, donde los calendarios se cierran pronto.',
+        'En Barcelona conviene reservar con tiempo, especialmente para junio, septiembre y mayo, los meses con más bodas.',
       personalization:
         'Sí. El repertorio se ajusta al estilo de la boda y al tipo de público, tanto si buscáis un cóctel más fino como una fiesta con más presencia escénica.',
     },
@@ -1848,6 +1869,8 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'En una sala de piedra o con vistas al mar, basta un saxo para que cambie el aire. Entra con vosotros, da la vuelta al salón y deja a la gente con ganas de más.',
         'House y dance pop con saxo en directo, codo con codo con el DJ. En una pista de noventa personas no hay última fila.',
       ],
+      extrasIntro:
+        'Con unos noventa invitados todo queda cerca, también la música. En una masía o en una casa de cava, el saxo suena con gusto, sin imponerse, y la pista se llena igual.',
       extras: [
         'Repertorio de jazz moderno para el aperitivo, y de house y dance pop para la pista.',
         'Coordinación previa con la masía, la casa de cava o el restaurante, ya que algunos trabajan con su propio equipo de música, y Benito se integra con él.',
@@ -1923,7 +1946,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
       fit:
         'Sí. En Madrid el saxo encaja muy bien en bodas donde hay varios momentos marcados y se necesita una propuesta elegante al principio y más potente al final.',
       travel:
-          'Sí. Trabajo bodas en Madrid y alrededores, incluyendo zonas como Alcalá de Henares, Pozuelo y San Lorenzo de El Escorial, adaptando montaje y tiempos al espacio.',
+          'Sí. Me coordino con vuestro DJ, con el espacio y con el organizador, si lo hay, antes del día de la boda. Trabajo bodas en Madrid y alrededores, incluyendo zonas como Alcalá de Henares, Pozuelo y San Lorenzo de El Escorial.',
       timing:
           'En Madrid conviene consultar disponibilidad cuanto antes, sobre todo en junio y septiembre, que son los meses con más bodas.',
       personalization:
@@ -1951,6 +1974,8 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'Una entrada con saxo cambia el tono de la cena desde el primer minuto. Entre plato y plato puede volver con un tema corto que levante las mesas.',
         'Hay fincas y edificios con sala propia de discoteca. Ahí el saxo suena a club: house y EDM sobre la sesión del DJ, con saxo de leds si queréis más espectáculo.',
       ],
+      extrasIntro:
+        'Una finca camino de la sierra y un edificio del centro no se parecen en nada, y un cóctel de puestos tampoco se parece a una discoteca. El saxo cambia de estilo con cada ambiente.',
       extras: [
         'Repertorio de jazz y soul para el cóctel, y de house y EDM para la discoteca.',
         'Coordinación previa con el DJ y con el espacio, sobre todo donde la música va en exclusiva con la casa.',
@@ -2029,19 +2054,19 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
           'Sí. En Málaga el saxo funciona muy bien en bodas premium, espacios junto al mar, fincas y celebraciones internacionales donde hay varios momentos y mucha importancia del ambiente.',
         travel:
           'Sí. Trabajo bodas en Málaga y alrededores, incluyendo Marbella, Estepona y Nerja, coordinando horarios, montaje y necesidades técnicas con cada espacio.',
-        timing:
-          'En Málaga conviene reservar con tiempo, especialmente en bodas de destino y en temporada alta, donde organizadores, espacios y proveedores suelen cerrar agenda pronto.',
+      timing:
+        'En Málaga conviene reservar con tiempo, especialmente para septiembre, octubre y junio, los meses en los que más bodas hay.',
         personalization:
           'Sí. El repertorio y el formato se adaptan tanto a un cóctel al atardecer elegante como a una barra libre con mucha interacción junto a DJ.',
     },
     content: {
       trustPoints: [
         'Disponible para bodas en Málaga y la Costa del Sol, de Nerja a Marbella, y también en los pueblos del interior.',
-        'En la provincia he tocado en una boda en la Hacienda Fresneda María de Villanueva del Rosario, en el Hotel Reserva del Higuerón, en Benalmádena, y también en Benalmádena en un cumpleaños frente al mar, en el restaurante La Cala, además de un evento para un grupo de extranjeros de viaje en el restaurante Amador, con vistas a toda la ciudad de Málaga.',
+        'En la provincia he tocado en una boda en la Hacienda Fresneda María, en el Higuerón Hotel, en un cumpleaños frente al mar en La Cala y en el restaurante Amador, además de otros eventos.',
         'Cuando vienen invitados de varios países, no todos conocen las mismas canciones. Preparo un repertorio con éxitos internacionales y españoles para que nadie se quede fuera.',
       ],
       bio: [
-        'En Málaga ha tocado en el interior, en la costa y en la capital: en la Hacienda Fresneda María, el Hotel Reserva del Higuerón, el restaurante La Cala y el restaurante Amador, además de otros eventos por toda España.',
+        'En Málaga ha tocado en el interior, en la costa y en la capital: en la Hacienda Fresneda María, el Higuerón Hotel, el restaurante La Cala y el restaurante Amador, además de otros eventos por toda España.',
       ],
       venues: [
         'Higuerón Hotel, Curio Collection by Hilton, Benalmádena',
@@ -2057,6 +2082,8 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'Las noches cálidas permiten cenar al aire libre. El saxo acompaña la entrada y pasea entre las mesas con éxitos que se cantan igual en Málaga que en Londres.',
         'House y afrohouse con saxo en directo, al estilo de un beach club. Si la música exterior termina pronto, la sesión sigue dentro con la misma energía.',
       ],
+      extrasIntro:
+        'Playa o cortijo, invitados de aquí y de fuera, y noches para estar al aire libre. El saxo suena relajado junto al mar y saca toda su energía cuando llega el baile.',
       extras: [
         'Repertorio internacional: bossa nova y chill house junto al mar, y éxitos para invitados de cualquier país.',
         'Coordinación previa con el hotel, el beach club o la finca, porque la hora de la música exterior cambia de un municipio a otro.',
@@ -2149,9 +2176,9 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         fit:
           'Sí. En Palma el saxo encaja muy bien en bodas de destino y celebraciones premium donde se busca acompañar ceremonia, cóctel al atardecer y una fiesta cuidada.',
         travel:
-          'Sí. Me desplazo a bodas en Palma y en otras zonas de Mallorca como Calvià, Llucmajor y Alcúdia, adaptando la propuesta al ritmo y a la logística del espacio.',
-        timing:
-          'En Palma conviene reservar con bastante antelación, especialmente en bodas de destino, porque muchas parejas organizan el evento con organizadores y espacios cerrados con tiempo.',
+          'Sí. Puedo tocar en un hotel, una finca o una villa, y hablo antes con el lugar para preparar el sonido. Me desplazo a bodas en Palma y en otras zonas de Mallorca como Calvià, Llucmajor y Alcúdia.',
+      timing:
+        'En Palma conviene reservar con bastante antelación, sobre todo para octubre y septiembre, los dos meses con más bodas.',
       personalization:
         'Sí. El formato se adapta al estilo de la boda, al tipo de invitados y a si queréis más protagonismo en ceremonia, cóctel, banquete o fiesta final.',
     },
@@ -2173,6 +2200,8 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'Una cena bajo el cielo o en un claustro tiene algo de película. El saxo aparece de repente, camina entre las mesas y convierte un plato más en un recuerdo.',
         'Hay antiguos establos que hoy son discoteca. Allí el saxo cambia de piel: afrohouse, éxitos de verano y leds encendidos junto al DJ.',
       ],
+      extrasIntro:
+        'Una possessió se descubre paseando, del patio al jardín y de la capilla a la terraza. El saxo hace ese mismo paseo con los invitados y termina la noche con ritmo de club.',
       extras: [
         'Repertorio mediterráneo: bossa nova para el patio, y afrohouse y pop para la noche.',
         'Coordinación previa con la finca o el hotel y con vuestro DJ, para que el saxo entre en cada espacio con naturalidad.',
@@ -2295,6 +2324,8 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'Hay salones de hacienda para 400 y hasta 600 personas. La pareja entra con su canción en directo y el saxo recorre las mesas para que la fiesta llegue también a la última.',
         'Con la barra libre dentro del menú, la pista es el gran final. Benito toca sobre la sesión del DJ y mezcla latino, pop y house entre los invitados.',
       ],
+      extrasIntro:
+        'Un patio antiguo, un salón enorme y muchos invitados: una hacienda pide un músico que se acerque. El saxo recorre los dos espacios, elegante en el aperitivo y festivo al final.',
       extras: [
         'Repertorio que va del bolero del aperitivo al latino y el house de la pista.',
         'Coordinación previa con la hacienda, el DJ y, si lo hay, el coro o grupo flamenco, para que cada uno tenga su momento.',
@@ -2309,7 +2340,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'Quien se casa en una hacienda quiere una boda con clase y también con fiesta. Benito cuida las dos cosas: suena elegante mientras se brinda en el patio, lee a los invitados y va subiendo el ritmo hasta que el salón entero canta con él.',
       testimonialsTitle: 'Opiniones de parejas y clientes',
       testimonialsDescription:
-        'Lo que cuentan quienes ya han tenido el saxo de Benito en su boda o fiesta, en distintas provincias.',
+        'Lo que cuentan quienes ya han tenido el saxo de Benito en su boda o fiesta.',
       testimonials: [],
       addGeneralTestimonials: true,
       repertoire: {
@@ -2396,6 +2427,8 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'Un porche acristalado o una sala con dos alturas dan mucho juego. Benito puede entrar por donde nadie lo espera y dejar a los novios en el centro de todas las miradas.',
         'Dance y latino con saxo, dentro de la sesión del DJ y sin robarle el sitio. Si os quedáis a dormir en la masía, la última canción no tiene que ser una despedida.',
       ],
+      extrasIntro:
+        'Alquería, masía o edificio moderno: cada sitio le da a la boda un carácter propio. El saxo se adapta al lugar y consigue que el aperitivo ya tenga aire de fiesta.',
       extras: [
         'Repertorio de boleros y pop para el aperitivo, y de latino y dance para el baile.',
         'Coordinación previa con el espacio y con el DJ de la casa, si lo hay, para cerrar pronto cuándo entra el saxo.',
@@ -2482,6 +2515,8 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'Muy buena adaptación a fincas cercanas, organizadores y bodas donde el saxo acompaña varios momentos del día.',
     ],
     content: {
+      bookingAnswer:
+        'En Valladolid conviene consultar disponibilidad cuanto antes, sobre todo para junio, septiembre y julio, los meses con más bodas.',
       trustPoints: [
         'Disponible para bodas en Valladolid capital y en pueblos como Simancas, Valoria la Buena o Peñafiel.',
         'Saxofonista con más de 300 bodas y eventos a sus espaldas y un directo que cabe igual en una bodega que en un jardín.',
@@ -2499,6 +2534,8 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'La comida es protagonista y el saxo sabe esperar. Aparece en la entrada de los novios y regresa con el postre, para pasar de la sobremesa al baile.',
         'Una bodega o un antiguo palomar pueden ser la mejor pista. Pop español y dance con saxo en directo, y fuerzas repuestas cuando llega la recena.',
       ],
+      extrasIntro:
+        'En una boda entre viñas se come bien, se brinda con calma y se baila cuando refresca. El saxo sigue ese orden: primero acompaña la copa y la conversación, y luego levanta la pista.',
       extras: [
         'Repertorio de jazz y bossa nova para el vino, y de pop y dance para la noche.',
         'Coordinación previa con la bodega o la finca, el DJ y la cocina, para no pisar los platos con la música.',
@@ -2541,7 +2578,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
           },
         ],
         closing:
-          'Pedidme el repertorio entero o proponed la vuestra: la preparamos juntos.',
+          'Pedidme el repertorio entero o proponed vuestra canción: la preparamos juntos.',
       },
       videos: [
         {
@@ -2578,6 +2615,8 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'Buena coordinación con espacios y DJs cuando el saxo acompaña varias fases del día.',
     ],
     content: {
+      bookingAnswer:
+        'En Zaragoza conviene consultar disponibilidad cuanto antes, sobre todo para septiembre, el mes con más bodas, y para junio y mayo.',
       trustPoints: [
         'Disponible para bodas en Zaragoza y su provincia, con Cuarte de Huerva, Pedrola o Calatayud entre las zonas a las que me desplazo.',
         'En Zaragoza he tocado en una cena de empresa en El Cachirulo y en la verbena del vermú de Valareña, además de otros eventos por toda España.',
@@ -2597,6 +2636,8 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         'Para la entrada, un tema que se cante desde la primera nota. Después, una vuelta entre las mesas para que abuelos y amigos acaben dando palmas juntos.',
         'En algunas fincas la discomóvil ya viene en el menú. El saxo se suma a ella y convierte una sesión grabada en un directo, con dance que todos corean.',
       ],
+      extrasIntro:
+        'Aquí una jota puede emocionar a todos a la salida y una discomóvil cerrar la noche. El saxo encaja entre la tradición y la fiesta, y suma en las dos.',
       extras: [
         'Repertorio de swing para la terraza y de dance de siempre para la discomóvil.',
         'Coordinación previa con la finca, porque algunas trabajan con su propia música, y con el grupo de jota si lo hay.',

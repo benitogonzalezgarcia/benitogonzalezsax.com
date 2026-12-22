@@ -593,9 +593,6 @@ const buildDifferentiatedIntroParagraphs = (location: LocationEntry) => [
   `Benito González, con más de 300 bodas y eventos y más de 11 años de experiencia, se adapta al estilo de la pareja, al lugar de la celebración y al tipo de ambiente que queréis crear para vuestra boda o evento en ${location.city}. ${location.musicAngle}`,
 ];
 
-const buildCityExtrasIntro = (location: LocationEntry) =>
-  `En ${location.city}, ceremonia, cóctel, banquete y barra libre suelen vivirse en espacios y tiempos muy distintos. El saxo en directo ayuda a dar continuidad al evento y a que cada bloque encaje con el ritmo real de la boda en ${location.city}.`;
-
 const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRow[]): LandingFaq[] => {
   const serviceIncludesQuestion = `¿Qué incluye el servicio de saxofonista para bodas en ${location.city}?`;
   const priceQuestion = `¿Cuánto cuesta contratar a un saxofonista para una boda en ${location.city}?`;
@@ -604,7 +601,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
   const priceAnswer = `${location.faqVariants.price} ${buildPriceEstimateSentence(priceRows, location.city)} Si compartís fecha, lugar y momentos de actuación, se puede preparar una propuesta realista para ${location.city}.`;
   const fitAnswer = `${location.faqVariants.fit} En ${location.city}, donde muchas bodas se viven con un ritmo muy marcado por el espacio, el cóctel y la fiesta final, el saxo aporta elegancia al principio y más presencia cuando el ambiente pide subir la energía.`;
   const travelAnswer = location.faqVariants.travel;
-  const timingAnswer = location.faqVariants.timing;
+  const timingAnswer = location.content?.bookingAnswer ?? location.faqVariants.timing;
   const personalizationAnswer = location.faqVariants.personalization;
 
   switch (location.slug) {
@@ -1174,6 +1171,9 @@ export const buildHomePageData = (): LandingPageData => ({
 const cityBioIntro =
   'Benito González García es saxofonista profesional con título de grado profesional por el Conservatorio de Lorca y más de 11 años tocando en directo, con más de 300 bodas y eventos.';
 
+const packSongChoice =
+  'Con el pack Premium elegís las canciones; con el Básico, el estilo.';
+
 const MAX_CITY_TESTIMONIALS = 9;
 
 const buildCityTestimonials = ({ testimonials, addGeneralTestimonials }: CityContent) =>
@@ -1223,7 +1223,7 @@ export const buildCityPageData = (location: LocationEntry): LandingPageData => {
       description: content.moments[index],
     })),
     extrasTitle: `Claves del servicio en ${location.city}`,
-    extrasIntro: buildCityExtrasIntro(location),
+    extrasIntro: content.extrasIntro,
     extras: content.extras,
     answerBlockTitle: `Por que elegir saxofonista para bodas en ${location.city}`,
     answerBlockIntro: content.answerBlockIntro,
@@ -1236,7 +1236,7 @@ export const buildCityPageData = (location: LocationEntry): LandingPageData => {
     priceNotes,
     packPreviewImages,
     repertoireTitle: `Repertorio para bodas en ${location.city}`,
-    repertoireIntro: content.repertoire.intro,
+    repertoireIntro: `${content.repertoire.intro} ${packSongChoice}`,
     repertoireCategories: content.repertoire.moments.map((moment) => ({ ...moment, songs: [] })),
     repertoireDownloadLabel: 'Descargar repertorio en PDF',
     repertoireDownloadHref: '/downloads/repertorio-benito-gonzalez-sax.pdf',
