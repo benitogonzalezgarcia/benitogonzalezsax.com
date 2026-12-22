@@ -228,6 +228,7 @@ export const en = {
       downloadNote:
         'If you want to see the full song selection, you can download the repertoire PDF.',
       previewAlt: 'Repertoire preview',
+      whatsappLabel: 'Message me on WhatsApp',
     },
     packs: {
       eyebrow: 'Packages',

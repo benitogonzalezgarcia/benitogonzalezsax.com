@@ -10,6 +10,8 @@ interface Props {
 
 const { page } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
+const paragraphs = page.bio?.paragraphs ?? t.landing.bio.paragraphs;
+const venues = [...new Set([...(page.bio?.venues ?? []), ...t.landing.bio.venues])];
 ---
 
 <section class="border-t border-gray-200 bg-white py-16">
@@ -22,7 +24,7 @@ const t = useTranslations(getLangFromUrl(Astro.url));
         {stripSegmentAAccents(t.landing.bio.title)}
       </h2>
       <div class="mt-6 space-y-4 text-lg leading-8 text-gray-700">
-        {t.landing.bio.paragraphs.map((paragraph) => (
+        {paragraphs.map((paragraph) => (
           <p>{paragraph}</p>
         ))}
         {page.type === 'home' && (
@@ -40,7 +42,7 @@ const t = useTranslations(getLangFromUrl(Astro.url));
         {t.landing.bio.venuesLabel}
       </h3>
       <ul class="mt-5 space-y-3 text-base leading-7 text-gray-700">
-        {t.landing.bio.venues.map((venue) => (
+        {venues.map((venue) => (
           <li class="flex gap-3">
             <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent"></span>
             <span>{venue}</span>

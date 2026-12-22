@@ -1,5 +1,5 @@
 import { BUSINESS, absoluteUrl, buildWhatsAppHref } from '../lib/site';
-import type { LocationEntry } from './locations';
+import type { CityContent, LocationEntry } from './locations';
 import { euros, getPriceRows, priceOf, priceRange, type PriceRow } from './prices';
 import { getLaunchedLocations, placeWithProvince } from './locations';
 import {
@@ -35,6 +35,7 @@ export interface LandingVideo {
 export interface RepertoireCategory {
   title: string;
   songs: string[];
+  description?: string;
 }
 
 export interface WeddingPack {
@@ -56,6 +57,11 @@ export interface LandingServiceCard {
   icon: 'weddings' | 'corporate' | 'private' | 'hospitality';
 }
 
+export interface PageLink {
+  href: string;
+  label: string;
+}
+
 export interface LandingPageData {
   type: 'home' | 'city';
   title: string;
@@ -73,6 +79,7 @@ export interface LandingPageData {
   introTitle: string;
   introParagraphs: string[];
   trustPoints: string[];
+  bio?: { paragraphs: string[]; venues: string[] };
   eventServicesEyebrow?: string;
   eventServicesTitle?: string;
   eventServicesDescription?: string;
@@ -99,9 +106,12 @@ export interface LandingPageData {
   repertoireDownloadLabel: string;
   repertoireDownloadHref: string;
   repertoirePreviewImages: string[];
+  repertoireClosing?: string;
+  repertoireLink?: PageLink;
   videosTitle: string;
   videosIntro: string;
   videos: LandingVideo[];
+  videosLink?: PageLink;
   citiesTitle: string;
   citiesIntro: string;
   cityLinks: LandingLink[];
@@ -188,6 +198,17 @@ const sharedTestimonials: LandingTestimonial[] = [
   },
 ];
 
+// Word-for-word Google text.
+const cityGeneralTestimonials = sharedTestimonials.map((testimonial) =>
+  testimonial.avatar === 'rafael-valero-agullo'
+    ? {
+        ...testimonial,
+        quote:
+          'Benito, se metió a la gente en el bolsillo, muy bien su actuación, consiguió lo que yo buscaba, y me sorprendió que lo tenía todo estudiado',
+      }
+    : testimonial,
+);
+
 const sharedMoments = [
   {
     title: 'Ceremonia',
@@ -258,10 +279,10 @@ const rotateByCity = <T>(items: T[], city: string) => {
   return [...items.slice(offset), ...items.slice(0, offset)];
 };
 
-const buildCityAnswerCards = (location: LocationEntry): AnswerCard[] => [
+const buildCityAnswerCards = (location: LocationEntry, content: CityContent): AnswerCard[] => [
   {
     title: `Qué ofrece en ${location.city}`,
-    body: `Anima tu boda o evento con saxo en directo en ${location.city}, con formatos pensados para ceremonia, cóctel, banquete, barra libre y sesiones con DJ, desde los momentos más elegantes hasta la fiesta.`,
+    body: content.offer,
   },
   {
     title: `Dónde trabaja en ${location.province}`,
@@ -269,7 +290,7 @@ const buildCityAnswerCards = (location: LocationEntry): AnswerCard[] => [
   },
   {
     title: `Cómo transforma tu boda o evento en ${location.city}`,
-    body: `Desde ceremonias emotivas a levantar y animar a todos tus invitados a bailar, el saxo en directo se adapta a casi todos los gustos y repertorios para bodas y celebraciones en ${location.city} y alrededores.`,
+    body: content.transform,
   },
   {
     title: `Cómo reservar en ${location.city}`,
@@ -316,8 +337,9 @@ const homePriceNotes = [
 const buildPricesIntro = (rows: PriceRow[], city?: string) => {
   const ceremony = priceOf(rows, 'ceremonia').basic;
   const fullWedding = priceOf(rows, 'bodaCompleta').premium;
+  const surcharge = ceremony - priceOf(homePriceRows, 'ceremonia').basic;
   return city
-    ? `¿Cuánto cobra un saxofonista para una boda en ${city}? ${euros(fullWedding)} por la boda completa con pack Premium y desde ${euros(ceremony)} por la ceremonia. El precio depende del momento, la duración y el pack, y el desplazamiento a ${city} ya está incluido.`
+    ? `¿Cuánto cobra un saxofonista para una boda en ${city}? ${euros(fullWedding)} por la boda completa con pack Premium y desde ${euros(ceremony)} por la ceremonia. El precio depende del momento, la duración y el pack. El precio ya incluye el desplazamiento a ${city}, ${surcharge > 0 ? `que supone un recargo de ${euros(surcharge)}` : 'sin ningún recargo'}.`
     : `¿Cuánto cobra un saxofonista para una boda? Desde ${euros(fullWedding)} por la boda completa con pack Premium y desde ${euros(ceremony)} por la ceremonia. El precio final depende del momento, la duración, el pack y la provincia de la boda.`;
 };
 
@@ -566,19 +588,10 @@ const buildNearbyLinks = (location: LocationEntry): LandingLink[] => {
     }));
 };
 
-const buildCityTrustPoints = (location: LocationEntry) => [
-  `Cobertura habitual en ${location.city} y zonas cercanas como ${location.nearbyAreas.join(', ')}.`,
-  `Formato adaptable a ceremonia, cóctel, banquete, barra libre y servicio Saxo + DJ en ${location.city}.`,
-  `Propuesta pensada para adaptarse al estilo de bodas en ${location.city} y a espacios como ${location.venueStyle}.`,
-];
-
 const buildDifferentiatedIntroParagraphs = (location: LocationEntry) => [
   `${location.serviceContext} ${location.logisticsAngle}`,
   `Benito González, con más de 300 bodas y eventos y más de 11 años de experiencia, se adapta al estilo de la pareja, al lugar de la celebración y al tipo de ambiente que queréis crear para vuestra boda o evento en ${location.city}. ${location.musicAngle}`,
 ];
-
-const buildCityExtrasIntro = (location: LocationEntry) =>
-  `En ${location.city}, ceremonia, cóctel, banquete y barra libre suelen vivirse en espacios y tiempos muy distintos. El saxo en directo ayuda a dar continuidad al evento y a que cada bloque encaje con el ritmo real de la boda en ${location.city}.`;
 
 const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRow[]): LandingFaq[] => {
   const serviceIncludesQuestion = `¿Qué incluye el servicio de saxofonista para bodas en ${location.city}?`;
@@ -588,7 +601,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
   const priceAnswer = `${location.faqVariants.price} ${buildPriceEstimateSentence(priceRows, location.city)} Si compartís fecha, lugar y momentos de actuación, se puede preparar una propuesta realista para ${location.city}.`;
   const fitAnswer = `${location.faqVariants.fit} En ${location.city}, donde muchas bodas se viven con un ritmo muy marcado por el espacio, el cóctel y la fiesta final, el saxo aporta elegancia al principio y más presencia cuando el ambiente pide subir la energía.`;
   const travelAnswer = location.faqVariants.travel;
-  const timingAnswer = location.faqVariants.timing;
+  const timingAnswer = location.content?.bookingAnswer ?? location.faqVariants.timing;
   const personalizationAnswer = location.faqVariants.personalization;
 
   switch (location.slug) {
@@ -604,7 +617,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
         },
         {
           question: '¿Puedo contratar saxo para cóctel y fiesta en Barcelona?',
-          answer: `${location.musicAngle} Por eso en Barcelona muchas parejas reservan un bloque más elegante para el cóctel y otro con más presencia para la fiesta.`,
+          answer: `${location.musicAngle} Se puede reservar un bloque más elegante para el cóctel y otro con más presencia para la fiesta.`,
         },
         {
           question: '¿Con cuánta antelación conviene reservar en Barcelona?',
@@ -766,7 +779,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
         },
         {
           question: '¿Puedo contratar saxo para cóctel al atardecer y fiesta en Palma?',
-          answer: `${location.musicAngle} Por eso en Palma muchas parejas combinan una parte más elegante durante el día con un bloque final más potente para banquete o barra libre.`,
+          answer: `${location.musicAngle} Se puede combinar una parte más elegante durante el día con un bloque final más potente para banquete o barra libre.`,
         },
         {
           question: priceQuestion,
@@ -793,7 +806,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
         },
         {
           question: '¿Puedo contratar saxo para ceremonia, aperitivo y fiesta en Sevilla?',
-          answer: `${location.musicAngle} En Sevilla funciona muy bien repartir el servicio entre una parte más elegante y una segunda intervención con más fuerza para la fiesta.`,
+          answer: `${location.musicAngle} Se puede repartir el servicio entre una parte más elegante y una segunda intervención con más fuerza para la fiesta.`,
         },
         {
           question: '¿Con cuánta antelación conviene reservar en Sevilla?',
@@ -847,7 +860,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
         },
         {
           question: '¿Puedo contratar saxo para ceremonia y fiesta en Granada?',
-          answer: `${location.musicAngle} Por eso en Granada muchas parejas reservan una parte más elegante para la ceremonia y el cóctel y un tramo final con más energía para la fiesta.`,
+          answer: `${location.musicAngle} Se puede reservar una parte más elegante para la ceremonia y el cóctel y un tramo final con más energía para la fiesta.`,
         },
         {
           question: priceQuestion,
@@ -874,7 +887,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
         },
         {
           question: '¿Puedo contratar saxo para ceremonia, cóctel y fiesta en Córdoba?',
-          answer: `${location.musicAngle} Por eso en Córdoba muchas parejas combinan un bloque elegante para ceremonia y cóctel con un tramo final más potente para banquete o barra libre.`,
+          answer: `${location.musicAngle} Se puede combinar un bloque elegante para ceremonia y cóctel con un tramo final más potente para banquete o barra libre.`,
         },
         {
           question: priceQuestion,
@@ -901,7 +914,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
         },
         {
           question: '¿Puedo contratar saxo para ceremonia, cóctel y fiesta en Albacete?',
-          answer: `${location.musicAngle} Por eso en Albacete muchas parejas reservan un bloque elegante para ceremonia y cóctel y un tramo final más potente para banquete o barra libre.`,
+          answer: `${location.musicAngle} Se puede reservar un bloque elegante para ceremonia y cóctel y un tramo final más potente para banquete o barra libre.`,
         },
         {
           question: priceQuestion,
@@ -955,7 +968,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
         },
         {
           question: '¿Puedo contratar saxo para cóctel y barra libre en Huelva?',
-          answer: `${location.musicAngle} Por eso en Huelva muchas parejas combinan un cóctel elegante al aire libre con una fiesta final muy animada junto a DJ.`,
+          answer: `${location.musicAngle} Se puede combinar un cóctel elegante al aire libre con una fiesta final muy animada junto a DJ.`,
         },
         {
           question: priceQuestion,
@@ -982,7 +995,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
         },
         {
           question: '¿Puedo contratar saxo para cóctel y barra libre en Cádiz?',
-          answer: `${location.musicAngle} Por eso en Cádiz muchas parejas combinan un cóctel elegante junto al mar con una fiesta final muy animada junto a DJ.`,
+          answer: `${location.musicAngle} Se puede combinar un cóctel elegante junto al mar con una fiesta final muy animada junto a DJ.`,
         },
         {
           question: priceQuestion,
@@ -1013,7 +1026,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
         },
         {
           question: `¿Puedo contratar saxo para cóctel y barra libre en ${location.city}?`,
-          answer: `${location.musicAngle} Por eso en ${location.city} muchas parejas combinan un bloque más elegante para cóctel con un segundo tramo más potente para barra libre o fiesta junto a DJ.`,
+          answer: `${location.musicAngle} Se puede combinar un bloque más elegante para cóctel con un segundo tramo más potente para barra libre o fiesta junto a DJ.`,
         },
         {
           question: `¿Con cuánta antelación conviene reservar en ${location.city}?`,
@@ -1155,7 +1168,27 @@ export const buildHomePageData = (): LandingPageData => ({
   ),
 });
 
+const cityBioIntro =
+  'Benito González García es saxofonista profesional con título de grado profesional por el Conservatorio de Lorca y más de 11 años tocando en directo, con más de 300 bodas y eventos.';
+
+const MAX_CITY_TESTIMONIALS = 9;
+
+const buildCityTestimonials = ({ testimonials, addGeneralTestimonials }: CityContent) =>
+  addGeneralTestimonials
+    ? [...testimonials, ...cityGeneralTestimonials].slice(0, MAX_CITY_TESTIMONIALS)
+    : testimonials;
+
+const buildCityVideos = ({ videos }: CityContent): LandingVideo[] =>
+  videos.map(({ id, title, description }) => {
+    const video = sharedVideos.find(({ url }) => url.includes(id));
+    if (!video) throw new Error(`Unknown video id: ${id}`);
+    return { ...video, title, description };
+  });
+
 export const buildCityPageData = (location: LocationEntry): LandingPageData => {
+  const { content } = location;
+  if (!content) throw new Error(`${location.slug} has no content`);
+
   const recommendedSuppliers = getRecommendedSuppliersForLocation(location);
   const priceRows = getPriceRows(location);
 
@@ -1178,19 +1211,20 @@ export const buildCityPageData = (location: LocationEntry): LandingPageData => {
     secondaryCtaHref: '#videos',
     introTitle: `Saxofonista en directo para bodas en ${location.city}`,
     introParagraphs: buildDifferentiatedIntroParagraphs(location),
-    trustPoints: buildCityTrustPoints(location),
+    trustPoints: content.trustPoints,
+    bio: { paragraphs: [cityBioIntro, ...content.bio], venues: content.venues },
     serviceTitle: `Que servicios cubre un saxofonista para bodas en ${location.city}`,
-    serviceDescription: `Cada boda es distinta, por eso el servicio se adapta al estilo del evento, al espacio y a los momentos que queréis destacar en ${location.city} y alrededores.`,
-    moments: sharedMoments,
+    serviceDescription: content.serviceDescription,
+    moments: sharedMoments.map(({ title }, index) => ({
+      title,
+      description: content.moments[index],
+    })),
     extrasTitle: `Claves del servicio en ${location.city}`,
-    extrasIntro: buildCityExtrasIntro(location),
-    extras: [
-      ...sharedExtras,
-      `Cobertura local y zonas cercanas: ${location.nearbyAreas.join(', ')}.`,
-    ],
+    extrasIntro: content.extrasIntro,
+    extras: content.extras,
     answerBlockTitle: `Por que elegir saxofonista para bodas en ${location.city}`,
-    answerBlockIntro: `Qué ofrece Benito González Sax en ${location.city}, cómo transforma tu boda o evento, cómo trabaja y cómo reservar.`,
-    answerCards: buildCityAnswerCards(location),
+    answerBlockIntro: content.answerBlockIntro,
+    answerCards: buildCityAnswerCards(location, content),
     serviceTypes: sharedServiceTypes,
     packsTitle: `Precio de un saxofonista para bodas y eventos en ${location.city}`,
     packsIntro: buildPricesIntro(priceRows, location.city),
@@ -1199,16 +1233,18 @@ export const buildCityPageData = (location: LocationEntry): LandingPageData => {
     priceNotes,
     packPreviewImages,
     repertoireTitle: `Repertorio para bodas en ${location.city}`,
-    repertoireIntro:
-      'Una selección de canciones para que puedas ver el tipo de repertorio disponible en ceremonia, cóctel, momentos elegantes y fiesta. Siempre se adapta al estilo real de la boda.',
-    repertoireCategories: sharedRepertoireCategories,
+    repertoireIntro: content.repertoire.intro,
+    repertoireCategories: content.repertoire.moments.map((moment) => ({ ...moment, songs: [] })),
     repertoireDownloadLabel: 'Descargar repertorio en PDF',
     repertoireDownloadHref: '/downloads/repertorio-benito-gonzalez-sax.pdf',
-    repertoirePreviewImages,
+    repertoirePreviewImages: [],
+    repertoireClosing: content.repertoire.closing,
+    repertoireLink: { href: '/#repertorio', label: 'Ver todo el repertorio' },
     videosTitle: `Vídeos de saxo para bodas en ${location.city}`,
     videosIntro:
       'Una selección de vídeos reales para que puedas ver cómo suena y cómo se vive el directo antes de pedir presupuesto.',
-    videos: sharedVideos,
+    videos: buildCityVideos(content),
+    videosLink: { href: '/#videos', label: 'Ver todos los vídeos' },
     citiesTitle: `Otras ciudades relacionadas con el servicio desde ${location.city}`,
     citiesIntro:
       buildNearbyLinks(location).length > 0
@@ -1216,9 +1252,9 @@ export const buildCityPageData = (location: LocationEntry): LandingPageData => {
         : 'Si todavía no tenéis cerrada la ciudad, también podéis volver a la página principal para ver la propuesta general.',
     cityLinks: buildNearbyLinks(location),
     cityCoverageBullets: [],
-    testimonialsTitle: `Opiniones y Testimonios para bodas en ${location.city}`,
-    testimonialsDescription: `Opiniones reales de clientes y parejas que ayudan a entender cómo se vive el servicio en una boda.`,
-    testimonials: sharedTestimonials,
+    testimonialsTitle: content.testimonialsTitle,
+    testimonialsDescription: content.testimonialsDescription,
+    testimonials: buildCityTestimonials(content),
     faqTitle: `FAQ sobre contratar saxofonista para bodas en ${location.city}`,
     faqs: buildDifferentiatedCityFaqs(location, priceRows),
     contactTitle: `Pide presupuesto para tu boda en ${location.city}`,
