@@ -112,7 +112,7 @@ const createLocation = (seed: Seed): LocationEntry => {
       `Montaje adaptable a ceremonia, cóctel, banquete, barra libre y formato Saxo + DJ en ${city}.`,
     ],
     faqVariants: {
-      price: `El presupuesto en ${city} depende de la fecha, el lugar, el desplazamiento, la duración y si queréis uno o varios momentos de actuación.`,
+      price: `El presupuesto en ${city} depende de la fecha, el lugar, la duración y si queréis uno o varios momentos de actuación.`,
       fit: `En ${city} el saxo encaja muy bien cuando buscáis elegancia en la ceremonia, buen ambiente en el cóctel y una entrada potente en la fiesta.`,
       travel: `Me desplazo a bodas en ${placeWithProvince({ city, province })} y zonas cercanas como ${nearbyAreas.join(', ')}, coordinando horarios, montaje y desplazamiento con cada espacio.`,
       timing: `En ${city} conviene consultar disponibilidad cuanto antes, sobre todo para primavera, verano y sábados con más demanda.`,
@@ -1031,7 +1031,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
     ],
     faqVariants: {
       price:
-        'En Cádiz el presupuesto depende de si la boda es junto al mar, en bodega o en finca, del desplazamiento y de los bloques de actuación que queráis.',
+        'En Cádiz el presupuesto depende de si la boda es junto al mar, en bodega o en finca y de los bloques de actuación que queráis.',
       fit:
         'Sí. En Cádiz el saxo encaja muy bien en bodas junto al mar, bodegas y fincas, donde se busca elegancia en ceremonia y cóctel y mucha energía en la fiesta.',
       travel:
@@ -1134,7 +1134,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
     ],
     faqVariants: {
       price:
-        'En Albacete el presupuesto depende de si la boda es en la capital o en la provincia, del desplazamiento, del tipo de espacio y de los bloques de actuación que queráis con saxo.',
+        'En Albacete el presupuesto depende de si la boda es en la capital o en la provincia, del tipo de espacio y de los bloques de actuación que queráis con saxo.',
       fit:
         'Sí. En Albacete el saxo encaja muy bien en salones, haciendas y fincas, donde se busca una ceremonia elegante, un cóctel con ritmo y una fiesta final con energía.',
       travel:
@@ -1242,7 +1242,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
     ],
     faqVariants: {
       price:
-        'En Jaén el presupuesto depende de si la boda es en la capital, en Úbeda y Baeza o en el campo, del desplazamiento y de los bloques de actuación que queráis con saxo.',
+        'En Jaén el presupuesto depende de si la boda es en la capital, en Úbeda y Baeza o en el campo y de los bloques de actuación que queráis con saxo.',
       fit:
         'Sí. En Jaén el saxo encaja muy bien en haciendas, cortijos y espacios históricos, donde se busca una ceremonia elegante y una fiesta final con energía.',
       travel:
@@ -1345,7 +1345,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
     ],
     faqVariants: {
       price:
-        'En Huelva el presupuesto depende de si la boda es en la costa, en una finca o en la sierra, del desplazamiento y de los bloques de actuación que queráis con saxo.',
+        'En Huelva el presupuesto depende de si la boda es en la costa, en una finca o en la sierra y de los bloques de actuación que queráis con saxo.',
       fit:
         'Sí. En Huelva el saxo encaja muy bien en bodas junto al mar, fincas y hoteles, donde se busca elegancia en la ceremonia y mucha energía en la fiesta.',
       travel:
@@ -1721,7 +1721,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
     ],
     faqVariants: {
       price:
-        'En Almería el presupuesto depende de la fecha, el espacio, el desplazamiento, el montaje en interior o exterior y si queréis saxo en uno o varios momentos de la boda.',
+        'En Almería el presupuesto depende de la fecha, el espacio, el montaje en interior o exterior y si queréis saxo en uno o varios momentos de la boda.',
       fit:
         'Sí. En Almería el saxo encaja muy bien en bodas mediterráneas, terrazas, hoteles, fincas y espacios abiertos donde se busca una mezcla de elegancia, ambiente y fiesta.',
       travel:

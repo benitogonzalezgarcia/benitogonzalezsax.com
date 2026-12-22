@@ -1171,9 +1171,6 @@ export const buildHomePageData = (): LandingPageData => ({
 const cityBioIntro =
   'Benito González García es saxofonista profesional con título de grado profesional por el Conservatorio de Lorca y más de 11 años tocando en directo, con más de 300 bodas y eventos.';
 
-const packSongChoice =
-  'Con el pack Premium elegís las canciones; con el Básico, el estilo.';
-
 const MAX_CITY_TESTIMONIALS = 9;
 
 const buildCityTestimonials = ({ testimonials, addGeneralTestimonials }: CityContent) =>
@@ -1236,7 +1233,7 @@ export const buildCityPageData = (location: LocationEntry): LandingPageData => {
     priceNotes,
     packPreviewImages,
     repertoireTitle: `Repertorio para bodas en ${location.city}`,
-    repertoireIntro: `${content.repertoire.intro} ${packSongChoice}`,
+    repertoireIntro: content.repertoire.intro,
     repertoireCategories: content.repertoire.moments.map((moment) => ({ ...moment, songs: [] })),
     repertoireDownloadLabel: 'Descargar repertorio en PDF',
     repertoireDownloadHref: '/downloads/repertorio-benito-gonzalez-sax.pdf',
