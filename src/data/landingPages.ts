@@ -310,7 +310,7 @@ const priceNotes = [
 const homePriceRows = getPriceRows();
 const homePriceNotes = [
   ...priceNotes,
-  'Precios para la Región de Murcia, Alicante y Almería. Para otras provincias, consulta la página de tu ciudad.',
+  'Precios de referencia para la Región de Murcia. Para otras provincias, consulta la página de tu ciudad.',
 ];
 
 const buildPricesIntro = (rows: PriceRow[], city?: string) => {
@@ -508,7 +508,7 @@ const sharedHomeFaqs: LandingFaq[] = [
   {
     question: '¿En qué zonas trabajas?',
     answer:
-      'Estoy disponible para bodas en Murcia, Alicante, Madrid, Valencia, Barcelona, Sevilla, Málaga, Zaragoza, Palma, Valladolid y otras provincias de la Península y Baleares.',
+      'Estoy disponible para bodas en capitales de provincia de la Península y Baleares. En la sección de ciudades tienes la página específica de cada zona.',
   },
   {
     question: '¿Cómo se solicita presupuesto?',

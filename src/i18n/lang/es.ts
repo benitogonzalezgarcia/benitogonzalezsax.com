@@ -2,7 +2,7 @@ export const es = {
   meta: {
     title: 'Saxofonista para bodas | Benito González Sax',
     description:
-      'Saxofonista para bodas en España, Murcia, Alicante, Madrid y otras capitales de provincia.',
+      'Saxofonista para bodas en España, Murcia y otras capitales de provincia.',
   },
   nav: {
     home: {
@@ -40,9 +40,9 @@ export const es = {
   hero: {
     title: 'Saxofonista para bodas y eventos',
     subtitle:
-      'Benito González Sax, saxofonista profesional para bodas, eventos y celebraciones en Murcia, Alicante y toda España.',
+      'Benito González Sax, saxofonista profesional para bodas, eventos y celebraciones en Murcia y toda España.',
     description:
-      'Saxofonista profesional para bodas, eventos y celebraciones en Murcia, Alicante y toda España.',
+      'Saxofonista profesional para bodas, eventos y celebraciones en Murcia y toda España.',
     contactButton: 'Contactar',
     galleryButton: 'Ver galería',
     contactAriaLabel: 'Ir a la sección de contacto',
@@ -194,19 +194,19 @@ export const es = {
       title: 'Benito González, saxofonista profesional',
       paragraphs: [
         'Benito González García es saxofonista profesional con título de grado profesional por el Conservatorio de Lorca y más de 11 años tocando en directo, con más de 300 bodas y eventos. Trabaja desde Mazarrón (Murcia) y cubre bodas y eventos en la Península y Baleares.',
-        'Además de bodas, ha tocado en hoteles de 4 y 5 estrellas como Higuerón Hotel Málaga, Curio Collection by Hilton; Hotel Montera Madrid, Curio Collection by Hilton, y Meliá Villaitana (Benidorm), en presentaciones de marca para Martin Miller’s Gin e IQOS y en fiestas privadas. Toca solo con bases, junto a DJ o con saxo con leds, con repertorio de jazz, house, afrohouse, EDM, pop y latino.',
+        'Además de bodas, ha tocado en hoteles de 4 y 5 estrellas como Higuerón Hotel, Curio Collection by Hilton (Benalmádena); Hotel Montera, Curio Collection by Hilton (Gran Vía), y Meliá Villaitana (Benidorm), en presentaciones de marca para Martin Miller’s Gin e IQOS y en fiestas privadas. Toca solo con bases, junto a DJ o con saxo con leds, con repertorio de jazz, house, afrohouse, EDM, pop y latino.',
       ],
       probodaPrefix: 'También ha creado ',
       probodaSuffix: ', un directorio de proveedores de bodas que ayuda a las parejas a organizar su gran día.',
       venuesLabel: 'Espacios donde ha actuado',
       venues: [
-        'Higuerón Hotel Málaga, Curio Collection by Hilton',
-        'Hotel Montera Madrid, Curio Collection by Hilton',
+        'Higuerón Hotel, Curio Collection by Hilton, Benalmádena',
+        'Hotel Montera, Curio Collection by Hilton, Gran Vía',
         'Meliá Villaitana, Benidorm',
-        'Castell d’Empordà, Girona',
-        'Larache Eventos, Murcia',
+        'Castell d’Empordà, La Bisbal d’Empordà',
+        'Larache Eventos, Los Ramos',
         'La Masía de Chencho, Elche',
-        'Finca la Peraleña, Madrid',
+        'Finca la Peraleña, Villanueva de Perales',
       ],
     },
     eventServices: {
