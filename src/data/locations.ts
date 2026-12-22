@@ -111,7 +111,7 @@ const createLocation = (seed: Seed): LocationEntry => {
     faqVariants: {
       price: `El presupuesto en ${city} depende de la fecha, el lugar, el desplazamiento, la duración y si queréis uno o varios momentos de actuación.`,
       fit: `En ${city} el saxo encaja muy bien cuando buscáis elegancia en la ceremonia, buen ambiente en el cóctel y una entrada potente en la fiesta.`,
-      travel: `Trabajo bodas en ${placeWithProvince({ city, province })} y zonas cercanas como ${nearbyAreas.join(', ')}, coordinando horarios, montaje y desplazamiento con cada espacio.`,
+      travel: `Me desplazo a bodas en ${placeWithProvince({ city, province })} y zonas cercanas como ${nearbyAreas.join(', ')}, coordinando horarios, montaje y desplazamiento con cada espacio.`,
       timing: `En ${city} conviene consultar disponibilidad cuanto antes, sobre todo para primavera, verano y sábados con más demanda.`,
       personalization: `El repertorio y la intensidad del directo se ajustan en ${city} al tipo de boda, al espacio y al momento que queréis destacar.`,
     },
@@ -810,7 +810,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
     logisticsAngle:
       'En Granada suele ser importante coordinar el montaje con espacios de mucho carácter, como cármenes, patios y hoteles con terraza, y con la logística de bodas que se mueven entre la capital, la costa y la sierra.',
     musicAngle:
-      'En Granada funciona muy bien una propuesta que acompañe con elegancia una ceremonia con mucha carga emocional y gane energía en el cóctel y la fiesta, sobre todo en espacios con encanto donde la puesta en escena importa.',
+      'En Granada propongo acompañar con elegancia una ceremonia con mucha carga emocional y ganar energía en el cóctel y la fiesta, sobre todo en espacios con encanto donde la puesta en escena importa.',
     bookingAngle:
       'Para bodas en Granada ayuda mucho concretar si la celebración es en la capital, en la costa o en la sierra, el tipo de espacio y qué momentos queréis reforzar con el saxo.',
     venueStyle: 'cármenes, hoteles con vistas, fincas de la Vega y espacios de boda de Granada',
@@ -825,7 +825,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
       fit:
         'Sí. En Granada el saxo encaja muy bien en cármenes, hoteles con vistas y fincas con mucho carácter, donde se busca una ceremonia emotiva y una fiesta con energía.',
       travel:
-        'Sí. Trabajo bodas en Granada capital y zonas cercanas como Motril, Loja y Almuñécar, adaptando desplazamiento, montaje y horarios a cada espacio.',
+        'Sí. Me desplazo a bodas en Granada capital y zonas cercanas como Motril, Loja y Almuñécar, adaptando desplazamiento, montaje y horarios a cada espacio.',
       timing:
         'En Granada conviene reservar con antelación, sobre todo en primavera y verano, cuando cármenes y fincas con encanto tienen más demanda.',
       personalization:
@@ -912,7 +912,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
     logisticsAngle:
       'En Córdoba suele ser clave la coordinación con patios y espacios históricos, donde el montaje y el sonido tienen que integrarse sin restar protagonismo a la arquitectura del lugar.',
     musicAngle:
-      'En Córdoba funciona muy bien una propuesta elegante para ceremonia y cóctel en patios y haciendas, con un tramo final más potente para banquete o barra libre.',
+      'En Córdoba propongo un directo elegante para ceremonia y cóctel en patios y haciendas, con un tramo final más potente para banquete o barra libre.',
     bookingAngle:
       'Para bodas en Córdoba ayuda concretar el tipo de espacio, patio, hacienda o cortijo, la fecha y qué momentos del día queréis reforzar con el saxo.',
     venueStyle: 'patios, haciendas, cortijos y espacios históricos de Córdoba',
@@ -927,7 +927,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
       fit:
         'Sí. En Córdoba el saxo encaja muy bien en patios y haciendas con mucho carácter, donde se busca una ceremonia elegante y una fiesta final con energía.',
       travel:
-        'Sí. Trabajo bodas en Córdoba capital y zonas cercanas como Lucena, Puente Genil y Priego de Córdoba, coordinando montaje y horarios con cada espacio.',
+        'Sí. Me desplazo a bodas en Córdoba capital y zonas cercanas como Lucena, Puente Genil y Priego de Córdoba, coordinando montaje y horarios con cada espacio.',
       timing:
         'En Córdoba conviene consultar disponibilidad con tiempo, sobre todo en primavera y otoño, cuando patios y haciendas tienen más demanda de bodas.',
       personalization:
@@ -1013,7 +1013,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
     logisticsAngle:
       'En Cádiz suele ser importante coordinar montajes en exterior, junto al mar o en bodegas, adaptando sonido y horarios a la brisa, la luz y el ritmo real de cada celebración.',
     musicAngle:
-      'En Cádiz funciona muy bien una propuesta que arranque elegante en ceremonia y cóctel junto al mar y termine con mucha energía en banquete, barra libre o Saxo + DJ.',
+      'En Cádiz propongo arrancar elegante en ceremonia y cóctel junto al mar y terminar con mucha energía en banquete, barra libre o Saxo + DJ.',
     bookingAngle:
       'Para bodas en Cádiz ayuda concretar si la celebración es junto al mar, en bodega o en finca, y qué peso queréis dar al saxo en cada bloque del día.',
     venueStyle: 'espacios junto al mar, bodegas, fincas y hoteles de la costa gaditana',
@@ -1028,7 +1028,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
       fit:
         'Sí. En Cádiz el saxo encaja muy bien en bodas junto al mar, bodegas y fincas, donde se busca elegancia en ceremonia y cóctel y mucha energía en la fiesta.',
       travel:
-        'Sí. Trabajo bodas en Cádiz capital y zonas cercanas como Jerez de la Frontera, El Puerto de Santa María y Chiclana de la Frontera, coordinando montaje y horarios con cada espacio.',
+        'Sí. Me desplazo a bodas en Cádiz capital y zonas cercanas como Jerez de la Frontera, El Puerto de Santa María y Chiclana de la Frontera, coordinando montaje y horarios con cada espacio.',
       timing:
         'En Cádiz conviene reservar con antelación, especialmente en primavera y verano, cuando la demanda de bodas junto al mar y en bodegas es más alta.',
       personalization:
@@ -1110,11 +1110,11 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
   },
   'saxofonista-para-bodas-en-albacete': {
     serviceContext:
-      'Albacete reúne bodas en salones, haciendas y fincas de La Mancha, con celebraciones de cóctel largo, banquete generoso y una fiesta final donde la pista se llena pronto, y con parejas que también celebran en pueblos de la provincia como La Roda, Almansa o Hellín.',
+      'Albacete reúne bodas en fincas, hoteles y salones, tanto en la capital como en pueblos de la provincia como La Roda, Almansa o Hellín.',
     logisticsAngle:
-      'En Albacete suele ser importante coordinar el montaje con salones y fincas de interior, con distancias amplias entre capital y pueblos y con horarios de banquete que se alargan hasta la barra libre.',
+      'En Albacete suele ser importante coordinar el montaje con salones y fincas de interior, con distancias amplias entre capital y pueblos.',
     musicAngle:
-      'En Albacete funciona muy bien una propuesta que dé elegancia a la ceremonia y al cóctel y suba de intensidad con la entrada al banquete y la fiesta, en solitario o junto a DJ.',
+      'En Albacete propongo dar elegancia a la ceremonia y al cóctel y subir de intensidad con la entrada al banquete y la fiesta, en solitario o junto a DJ.',
     bookingAngle:
       'Para bodas en Albacete ayuda concretar si la celebración es en la capital o en un pueblo de la provincia, el tipo de espacio y qué momentos queréis reforzar con el saxo.',
     venueStyle: 'salones, haciendas y fincas de Albacete y su provincia',
@@ -1129,9 +1129,9 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
       fit:
         'Sí. En Albacete el saxo encaja muy bien en salones, haciendas y fincas, donde se busca una ceremonia elegante, un cóctel con ritmo y una fiesta final con energía.',
       travel:
-        'Sí. Trabajo bodas en Albacete capital y zonas cercanas como La Roda, Almansa y Hellín, coordinando desplazamiento, montaje y horarios con cada espacio.',
+        'Sí. Me desplazo a bodas en Albacete capital y zonas cercanas como La Roda, Almansa y Hellín, coordinando desplazamiento, montaje y horarios con cada espacio.',
       timing:
-        'En Albacete conviene consultar disponibilidad con tiempo, sobre todo en primavera, verano y sábados de septiembre, cuando fincas y salones concentran más bodas.',
+        'En Albacete conviene consultar disponibilidad con tiempo, sobre todo en primavera, verano y sábados de septiembre y octubre, cuando fincas y salones concentran más bodas.',
       personalization:
         'Sí. El repertorio y la intensidad del directo se ajustan en Albacete al tipo de espacio y al momento que queráis destacar, desde la ceremonia hasta la barra libre.',
     },
@@ -1321,7 +1321,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
     logisticsAngle:
       'En Huelva suele ser importante coordinar montajes en exterior cerca de la costa, adaptando sonido y horarios a la brisa, la luz del atardecer y el ritmo real de cada celebración.',
     musicAngle:
-      'En Huelva funciona muy bien una propuesta que arranque elegante en ceremonia y cóctel al aire libre y gane energía en banquete, barra libre o Saxo + DJ.',
+      'En Huelva propongo arrancar elegante en ceremonia y cóctel al aire libre y ganar energía en banquete, barra libre o Saxo + DJ.',
     bookingAngle:
       'Para bodas en Huelva ayuda concretar si la celebración es en la costa, en una finca o en la sierra, además de la fecha y los momentos que queréis reforzar con saxo.',
     venueStyle: 'espacios junto al mar, fincas, hoteles y salones de la costa onubense y la provincia de Huelva',
@@ -1336,7 +1336,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
       fit:
         'Sí. En Huelva el saxo encaja muy bien en bodas junto al mar, fincas y hoteles, donde se busca elegancia en la ceremonia y mucha energía en la fiesta.',
       travel:
-        'Sí. Trabajo bodas en Huelva capital y zonas cercanas como Punta Umbría, Lepe y El Rompido, coordinando desplazamiento, montaje y horarios con cada espacio.',
+        'Sí. Me desplazo a bodas en Huelva capital y zonas cercanas como Punta Umbría, Lepe y El Rompido, coordinando desplazamiento, montaje y horarios con cada espacio.',
       timing:
         'En Huelva conviene reservar con antelación, sobre todo en primavera y verano, cuando la costa onubense concentra más bodas.',
       personalization:
@@ -1807,7 +1807,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
       logisticsAngle:
         'En Barcelona suele ser clave la coordinación con organizadores de bodas, hoteles, fincas premium y bodas urbanas o de destino con una producción muy cuidada.',
     musicAngle:
-      'En Barcelona funciona especialmente bien una propuesta elegante y moderna, con un cóctel muy fino y un tramo final con presencia escénica y mucha energía.',
+      'En Barcelona propongo un directo elegante y moderno, con un cóctel muy fino y un tramo final con presencia escénica y mucha energía.',
     bookingAngle:
       'Para bodas en Barcelona suele ayudar mucho concretar si el evento es urbano, de destino o en finca, y si queréis más protagonismo en el cóctel, el banquete o la fiesta.',
       venueStyle: 'organizadores de bodas, hoteles premium, fincas y espacios de boda de Barcelona',
@@ -1822,7 +1822,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
       fit:
         'Sí. En Barcelona el saxo encaja muy bien en bodas urbanas, de destino y celebraciones premium donde se busca una propuesta elegante, moderna y bien integrada.',
       travel:
-        'Sí. Trabajo bodas en Barcelona y zonas cercanas como Sitges, Mataró y Sant Cugat del Vallès, adaptando la propuesta a ciudad, costa o finca.',
+        'Sí. Me desplazo a bodas en Barcelona y zonas cercanas como Sitges, Mataró y Sant Cugat del Vallès, adaptando la propuesta a ciudad, costa o finca.',
       timing:
           'En Barcelona conviene reservar con tiempo, especialmente en temporada alta y en bodas con organizador o espacio premium, donde los calendarios se cierran pronto.',
       personalization:
@@ -1925,7 +1925,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
       travel:
           'Sí. Trabajo bodas en Madrid y alrededores, incluyendo zonas como Alcalá de Henares, Pozuelo y San Lorenzo de El Escorial, adaptando montaje y tiempos al espacio.',
       timing:
-          'En Madrid conviene consultar disponibilidad cuanto antes, sobre todo en fechas premium y bodas con organizador, porque la demanda suele ser alta.',
+          'En Madrid conviene consultar disponibilidad cuanto antes, sobre todo en junio y septiembre, que son los meses con más bodas.',
       personalization:
         'Sí. El servicio se puede enfocar más a ceremonia y cóctel o ganar peso en banquete y Saxo + DJ, según el papel que queráis dar al directo.',
     },
@@ -2134,7 +2134,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
       logisticsAngle:
         'En Palma suelen ser importantes la coordinación con organizadores de destino, ritmos muy cerrados y espacios donde el saxo acompaña tanto la ceremonia como el cóctel al atardecer y la fiesta.',
     musicAngle:
-      'En Palma funciona especialmente bien una propuesta elegante y mediterránea durante el día, con un cierre más potente para banquete o barra libre.',
+      'En Palma propongo un directo elegante y mediterráneo durante el día, con un cierre más potente para banquete o barra libre.',
     bookingAngle:
       'En bodas de Palma ayuda mucho concretar si la boda es de destino, el tipo de villa, hotel o finca y qué momentos queréis destacar con el saxo.',
       venueStyle: 'hoteles, villas, fincas y espacios junto al mar de Mallorca',
@@ -2149,7 +2149,7 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
         fit:
           'Sí. En Palma el saxo encaja muy bien en bodas de destino y celebraciones premium donde se busca acompañar ceremonia, cóctel al atardecer y una fiesta cuidada.',
         travel:
-          'Sí. Trabajo bodas en Palma y en otras zonas de Mallorca como Calvià, Llucmajor y Alcúdia, adaptando la propuesta al ritmo y a la logística del espacio.',
+          'Sí. Me desplazo a bodas en Palma y en otras zonas de Mallorca como Calvià, Llucmajor y Alcúdia, adaptando la propuesta al ritmo y a la logística del espacio.',
         timing:
           'En Palma conviene reservar con bastante antelación, especialmente en bodas de destino, porque muchas parejas organizan el evento con organizadores y espacios cerrados con tiempo.',
       personalization:
@@ -2249,11 +2249,11 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
   },
   'saxofonista-para-bodas-en-sevilla': {
     serviceContext:
-      'Sevilla es una ciudad donde muchas bodas se celebran en haciendas, fincas y espacios con mucha personalidad, y donde la música suele tener un papel muy marcado en la ceremonia, el aperitivo y la fiesta. En este contexto funciona muy bien una propuesta que combine emoción, elegancia y fuerza final.',
+      'Sevilla es una ciudad donde muchas bodas se celebran en haciendas, fincas y espacios con mucha personalidad, y donde la música suele tener un papel muy marcado en la ceremonia, el aperitivo y la fiesta. En este contexto, el saxo puede combinar emoción, elegancia y fuerza final.',
     logisticsAngle:
         'En Sevilla suelen ser importantes las haciendas, las bodas grandes, los organizadores y una muy buena coordinación para que cada bloque del día entre con fuerza.',
     musicAngle:
-      'En Sevilla funciona muy bien una combinación de elegancia al principio y mucha energía en la fiesta, con especial peso en entrada al banquete y barra libre.',
+      'En Sevilla propongo una combinación de elegancia al principio y mucha energía en la fiesta, con especial peso en entrada al banquete y barra libre.',
     bookingAngle:
       'Para bodas en Sevilla ayuda mucho definir si queréis más protagonismo en cóctel, banquete o fiesta final y qué tipo de montaje necesita el espacio.',
     venueStyle: 'haciendas, hoteles, fincas y espacios de boda de Sevilla',
@@ -2268,9 +2268,9 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
       fit:
         'Sí. En Sevilla el saxo encaja muy bien cuando buscáis elegancia en ceremonia y cóctel, pero también una entrada al banquete o una barra libre con mucha energía.',
       travel:
-        'Sí. Trabajo bodas en Sevilla y alrededores, incluyendo Dos Hermanas, Alcalá de Guadaíra y Carmona, adaptando la propuesta al espacio y al horario real del evento.',
+        'Sí. Me desplazo a bodas en Sevilla y alrededores, incluyendo Dos Hermanas, Alcalá de Guadaíra y Carmona, adaptando la propuesta al espacio y al horario real del evento.',
       timing:
-        'En Sevilla conviene mirar disponibilidad con tiempo, sobre todo en primavera y otoño, cuando la demanda de bodas en haciendas y fincas suele ser muy alta.',
+        'En Sevilla conviene mirar disponibilidad con tiempo, sobre todo en junio, septiembre y octubre, que son los meses con más bodas.',
       personalization:
         'Sí. El repertorio se ajusta al tono de la boda, desde momentos más elegantes y emotivos hasta una fiesta muy animada junto a DJ.',
     },
@@ -2468,11 +2468,11 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
   },
   'saxofonista-para-bodas-en-valladolid': {
     serviceContext:
-      'Valladolid reúne bodas en fincas, hoteles y espacios más tranquilos donde suele valorarse mucho una propuesta elegante, cercana y bien medida. En estas celebraciones funciona especialmente bien un directo que acompañe el aperitivo y gane presencia poco a poco hacia la fiesta.',
+      'Valladolid reúne bodas en fincas, hoteles y espacios más tranquilos. En estas celebraciones, el directo puede acompañar el aperitivo y ganar presencia poco a poco hacia la fiesta.',
     logisticsAngle:
       'En Valladolid suelen importar mucho la finura del cóctel, la facilidad de montaje en fincas y la flexibilidad para adaptarse al ritmo real del evento.',
     musicAngle:
-      'En Valladolid funciona muy bien un servicio que acompañe con elegancia el día y gane intensidad cuando llega la entrada al banquete o la fiesta.',
+      'En Valladolid propongo acompañar con elegancia el día y ganar intensidad cuando llega la entrada al banquete o la fiesta.',
     bookingAngle:
       'En bodas de Valladolid conviene definir pronto si el servicio estará más centrado en aperitivo, banquete, fiesta o una combinación de varios bloques.',
     venueStyle: 'fincas, hoteles y espacios de boda de Valladolid',
@@ -2564,11 +2564,11 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
   },
   'saxofonista-para-bodas-en-zaragoza': {
     serviceContext:
-      'Zaragoza mezcla bodas urbanas y celebraciones en finca donde suele importar mucho que la música acompañe bien desde el cóctel hasta la fiesta final. En este tipo de eventos encaja muy bien una propuesta que arranque elegante y termine con más energía cuando el ambiente lo pide.',
+      'Zaragoza mezcla bodas urbanas y celebraciones en finca donde suele importar mucho que la música acompañe bien desde el cóctel hasta la fiesta final. En este tipo de eventos, el directo puede arrancar elegante y terminar con más energía cuando el ambiente lo pide.',
     logisticsAngle:
       'En Zaragoza suelen tener peso los espacios urbanos, las fincas y la necesidad de que el servicio se integre bien en cóctel, cena y fiesta.',
     musicAngle:
-      'En Zaragoza funciona muy bien un servicio que empiece con un tono elegante y termine con una parte más potente para barra libre o Saxo + DJ.',
+      'En Zaragoza propongo empezar con un tono elegante y terminar con una parte más potente para barra libre o Saxo + DJ.',
     bookingAngle:
       'Para bodas en Zaragoza ayuda mucho concretar fecha, espacio, si habrá DJ y qué momento queréis reforzar más con el directo.',
     venueStyle: 'fincas, hoteles y espacios de boda de Zaragoza',

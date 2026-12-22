@@ -620,7 +620,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
         },
         {
           question: '¿Puedo contratar saxo para cóctel y fiesta en Barcelona?',
-          answer: `${location.musicAngle} Por eso en Barcelona muchas parejas reservan un bloque más elegante para el cóctel y otro con más presencia para la fiesta.`,
+          answer: `${location.musicAngle} Se puede reservar un bloque más elegante para el cóctel y otro con más presencia para la fiesta.`,
         },
         {
           question: '¿Con cuánta antelación conviene reservar en Barcelona?',
@@ -782,7 +782,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
         },
         {
           question: '¿Puedo contratar saxo para cóctel al atardecer y fiesta en Palma?',
-          answer: `${location.musicAngle} Por eso en Palma muchas parejas combinan una parte más elegante durante el día con un bloque final más potente para banquete o barra libre.`,
+          answer: `${location.musicAngle} Se puede combinar una parte más elegante durante el día con un bloque final más potente para banquete o barra libre.`,
         },
         {
           question: priceQuestion,
@@ -809,7 +809,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
         },
         {
           question: '¿Puedo contratar saxo para ceremonia, aperitivo y fiesta en Sevilla?',
-          answer: `${location.musicAngle} En Sevilla funciona muy bien repartir el servicio entre una parte más elegante y una segunda intervención con más fuerza para la fiesta.`,
+          answer: `${location.musicAngle} Se puede repartir el servicio entre una parte más elegante y una segunda intervención con más fuerza para la fiesta.`,
         },
         {
           question: '¿Con cuánta antelación conviene reservar en Sevilla?',
@@ -863,7 +863,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
         },
         {
           question: '¿Puedo contratar saxo para ceremonia y fiesta en Granada?',
-          answer: `${location.musicAngle} Por eso en Granada muchas parejas reservan una parte más elegante para la ceremonia y el cóctel y un tramo final con más energía para la fiesta.`,
+          answer: `${location.musicAngle} Se puede reservar una parte más elegante para la ceremonia y el cóctel y un tramo final con más energía para la fiesta.`,
         },
         {
           question: priceQuestion,
@@ -890,7 +890,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
         },
         {
           question: '¿Puedo contratar saxo para ceremonia, cóctel y fiesta en Córdoba?',
-          answer: `${location.musicAngle} Por eso en Córdoba muchas parejas combinan un bloque elegante para ceremonia y cóctel con un tramo final más potente para banquete o barra libre.`,
+          answer: `${location.musicAngle} Se puede combinar un bloque elegante para ceremonia y cóctel con un tramo final más potente para banquete o barra libre.`,
         },
         {
           question: priceQuestion,
@@ -917,7 +917,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
         },
         {
           question: '¿Puedo contratar saxo para ceremonia, cóctel y fiesta en Albacete?',
-          answer: `${location.musicAngle} Por eso en Albacete muchas parejas reservan un bloque elegante para ceremonia y cóctel y un tramo final más potente para banquete o barra libre.`,
+          answer: `${location.musicAngle} Se puede reservar un bloque elegante para ceremonia y cóctel y un tramo final más potente para banquete o barra libre.`,
         },
         {
           question: priceQuestion,
@@ -971,7 +971,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
         },
         {
           question: '¿Puedo contratar saxo para cóctel y barra libre en Huelva?',
-          answer: `${location.musicAngle} Por eso en Huelva muchas parejas combinan un cóctel elegante al aire libre con una fiesta final muy animada junto a DJ.`,
+          answer: `${location.musicAngle} Se puede combinar un cóctel elegante al aire libre con una fiesta final muy animada junto a DJ.`,
         },
         {
           question: priceQuestion,
@@ -998,7 +998,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
         },
         {
           question: '¿Puedo contratar saxo para cóctel y barra libre en Cádiz?',
-          answer: `${location.musicAngle} Por eso en Cádiz muchas parejas combinan un cóctel elegante junto al mar con una fiesta final muy animada junto a DJ.`,
+          answer: `${location.musicAngle} Se puede combinar un cóctel elegante junto al mar con una fiesta final muy animada junto a DJ.`,
         },
         {
           question: priceQuestion,
@@ -1029,7 +1029,7 @@ const buildDifferentiatedCityFaqs = (location: LocationEntry, priceRows: PriceRo
         },
         {
           question: `¿Puedo contratar saxo para cóctel y barra libre en ${location.city}?`,
-          answer: `${location.musicAngle} Por eso en ${location.city} muchas parejas combinan un bloque más elegante para cóctel con un segundo tramo más potente para barra libre o fiesta junto a DJ.`,
+          answer: `${location.musicAngle} Se puede combinar un bloque más elegante para cóctel con un segundo tramo más potente para barra libre o fiesta junto a DJ.`,
         },
         {
           question: `¿Con cuánta antelación conviene reservar en ${location.city}?`,
