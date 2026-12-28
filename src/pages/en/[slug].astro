@@ -8,7 +8,7 @@ import {
   getLaunchedLocations,
   getLocationByEnglishSlug,
 } from '../../data/locations';
-import { DEFAULT_OG_IMAGE, absoluteUrl } from '../../lib/site';
+import { absoluteUrl } from '../../lib/site';
 import { buildPageSchemas } from '../../lib/schemas';
 import Layout from '../../layouts/Layout.astro';
 
@@ -42,7 +42,6 @@ const schemas = buildPageSchemas(page, canonical, location);
   canonical={canonical}
   ogTitle={page.title}
   ogDescription={page.description}
-  ogImage={absoluteUrl(DEFAULT_OG_IMAGE)}
   alternates={[
     { hreflang: 'en', href: canonical },
     { hreflang: 'es', href: defaultLanguageCanonical },

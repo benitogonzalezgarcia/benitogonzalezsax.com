@@ -1,5 +1,6 @@
 ---
 import type { Language } from '../i18n/ui';
+import { OG_IMAGES, absoluteUrl } from '../lib/site';
 import JsonLd from '../components/seo/JsonLd.astro';
 import GoogleAnalyticsTag from '../scripts/GoogleAnalyticsTag.astro';
 
@@ -16,7 +17,6 @@ interface Props {
   robots?: string;
   ogTitle?: string;
   ogDescription?: string;
-  ogImage?: string;
   ogType?: string;
   alternates?: AlternateLink[];
   schemas?: Record<string, unknown>[];
@@ -30,11 +30,12 @@ const {
   robots = 'index, follow, max-image-preview:large',
   ogTitle = title,
   ogDescription = description,
-  ogImage,
   ogType = 'website',
   alternates = [],
   schemas = [],
 } = Astro.props;
+
+const ogImage = absoluteUrl(OG_IMAGES[lang]);
 
 const preloadedFonts = [
   '/fonts/SegmentAKeyTrial-Bold.otf',
@@ -65,11 +66,13 @@ const preloadedFonts = [
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={ogDescription} />
     {canonical && <meta property="og:url" content={canonical} />}
-    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={ogDescription} />
-    {ogImage && <meta name="twitter:image" content={ogImage} />}
+    <meta name="twitter:image" content={ogImage} />
 
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

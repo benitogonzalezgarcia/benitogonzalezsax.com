@@ -158,6 +158,14 @@ export const es = {
     instagramAriaLabel: 'Instagram de Benito González',
     youtubeAriaLabel: 'YouTube de Benito González',
   },
+  notFound: {
+    metaTitle: 'Página no encontrada | Benito González Sax',
+    title: 'Esta página no existe',
+    description: 'Puede que el enlace esté mal escrito o que la página haya cambiado de sitio.',
+    homeButton: 'Ir al inicio',
+    whatsappButton: 'Escríbeme por WhatsApp',
+    imageAlt: 'Benito González con su saxofón al atardecer junto al mar',
+  },
   footer: {
     copyright: 'Todos los derechos reservados',
     privacyPolicy: 'Política de privacidad',

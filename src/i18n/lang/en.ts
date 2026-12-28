@@ -156,6 +156,14 @@ export const en = {
     instagramAriaLabel: 'Benito González Instagram',
     youtubeAriaLabel: 'Benito González YouTube',
   },
+  notFound: {
+    metaTitle: 'Page not found | Benito González Sax',
+    title: 'This page does not exist',
+    description: 'The link may be misspelled or the page may have moved.',
+    homeButton: 'Go to the English homepage',
+    whatsappButton: 'Message me on WhatsApp',
+    imageAlt: 'Benito González with his saxophone at sunset by the sea',
+  },
   footer: {
     copyright: 'All rights reserved',
     privacyPolicy: 'Privacy policy',

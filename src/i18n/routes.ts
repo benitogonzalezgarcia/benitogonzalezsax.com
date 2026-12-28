@@ -17,6 +17,7 @@ import {
 export const routeMappings: Record<string, string> = {
   '/': '/en',
   '/politica-de-privacidad': '/en/privacy-policy',
+  '/404': '/en',
 };
 
 
