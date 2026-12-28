@@ -19,14 +19,14 @@ export interface PriceRow {
 }
 
 // Update together with BASE_PRICES: shown as "Precios actualizados · …".
-export const PRICES_UPDATED = 'noviembre 2026';
+export const PRICES_UPDATED = 'diciembre 2026';
 
 // Zone 1 base prices; other zones add travel (fuel, plus hotel and meals for zone 3).
 const BASE_PRICES: PriceRow[] = [
   { id: 'ceremonia', moment: 'Ceremonia', duration: '~45 min', basic: 399, premium: 600 },
   { id: 'coctel', moment: 'Cóctel', duration: '1–1,5 h', basic: 450, premium: 700 },
   { id: 'banquete', moment: 'Banquete', duration: '~2 h', basic: 490, premium: 700 },
-  { id: 'barraLibre', moment: 'Barra libre Saxo + DJ (DJ no incluido)', duration: 'En sets', basic: 550, premium: 780 },
+  { id: 'barraLibre', moment: 'Barra libre Saxo + DJ (DJ no incluido)', duration: 'En sets', basic: 550, premium: 950 },
   { id: 'ceremoniaCoctel', moment: 'Ceremonia + cóctel', basic: 599, premium: 780 },
   { id: 'banqueteBarraLibre', moment: 'Banquete + barra libre', basic: 650, premium: 840 },
   { id: 'bodaCompleta', moment: 'Boda completa', basic: 999, premium: 1299 },

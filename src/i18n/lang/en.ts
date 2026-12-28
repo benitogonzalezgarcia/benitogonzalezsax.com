@@ -190,7 +190,7 @@ export const en = {
       eyebrow: 'About the musician',
       title: 'Who plays at your wedding',
       paragraphs: [
-        'Benito González García is a professional saxophonist with a grado profesional diploma from the Conservatorio de Lorca and more than 11 years of live performance, with more than 300 weddings and events. He is based in Mazarrón (Murcia) and covers weddings and events across mainland Spain and the Balearic Islands.',
+        'Benito González García is a professional saxophonist with a grado profesional diploma from the Conservatorio de Lorca and more than 11 years of live performance, with more than 300 weddings and events. He is based in Mazarrón (Murcia) and covers weddings and events across mainland Spain, the Balearic Islands and international destinations.',
         'Alongside weddings, he has performed at 4- and 5-star hotels such as Higuerón Hotel, Curio Collection by Hilton (Benalmádena); Hotel Montera, Curio Collection by Hilton (Gran Vía); and Meliá Villaitana (Benidorm), at brand launches for Martin Miller’s Gin and IQOS, and at private parties. He plays solo over backing tracks, alongside a DJ, or with the LED saxophone, with a repertoire spanning jazz, house, afrohouse, EDM, pop and Latin.',
       ],
       probodaPrefix: 'He also created ',

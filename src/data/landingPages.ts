@@ -256,12 +256,12 @@ const buildHomeAnswerCards = (): AnswerCard[] => [
   {
     title: 'Dónde trabaja',
     body:
-      'Trabaja bodas en capitales de provincia de la Península y Baleares, adaptando la propuesta al lugar, la fecha y el tipo de celebración.',
+      'Trabaja bodas en capitales de provincia de la Península y Baleares y también en destinos internacionales, adaptando la propuesta al lugar, la fecha y el tipo de celebración.',
   },
   {
     title: 'Qué formatos ofrece',
     body:
-      'Puede actuar solo sobre bases, coordinarse con organizadores de bodas y espacios, o integrarse en un formato Saxo + DJ más potente para la fiesta.',
+      'Puede actuar solo sobre bases, coordinarse con organizadores de bodas y espacios, o integrarse en un formato Saxo + DJ más potente para la fiesta. También ofrece saxo + violín bajo petición.',
   },
   {
     title: 'Cómo pedir presupuesto',
@@ -525,12 +525,12 @@ const sharedHomeFaqs: LandingFaq[] = [
   {
     question: '¿Trabajas solo o junto a DJ?',
     answer:
-      'Puedo trabajar solo con backing tracks o coordinarme con DJ y sonido del espacio para un formato Saxo + DJ más potente durante la fiesta.',
+      'Puedo trabajar solo con backing tracks o coordinarme con DJ y sonido del espacio para un formato Saxo + DJ más potente durante la fiesta. También ofrezco saxo + violín bajo petición.',
   },
   {
     question: '¿En qué zonas trabajas?',
     answer:
-      'Estoy disponible para bodas en capitales de provincia de la Península y Baleares. En la sección de ciudades tienes la página específica de cada zona.',
+      'Estoy disponible para bodas en capitales de provincia de la Península y Baleares, y también viajo a destinos internacionales. En la sección de ciudades tienes la página específica de cada zona.',
   },
   {
     question: '¿Cómo se solicita presupuesto?',
@@ -1114,7 +1114,7 @@ export const buildHomePageData = (): LandingPageData => ({
   trustPoints: [
     'Más de 11 años de experiencia actuando en bodas, eventos privados y celebraciones de marca.',
     'Formato adaptable a bodas elegantes, bodas de destino y celebraciones con Saxo + DJ.',
-    'Disponible para bodas en ciudades de la Península y Baleares, con desplazamiento según fecha y lugar del evento.',
+    'Disponible para bodas en ciudades de la Península y Baleares y en destinos internacionales, con desplazamiento según fecha y lugar del evento.',
   ],
   serviceTitle: 'Servicios para cada momento de la boda',
   serviceDescription:

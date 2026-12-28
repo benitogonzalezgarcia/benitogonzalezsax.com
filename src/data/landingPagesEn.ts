@@ -576,12 +576,12 @@ const buildHomeAnswerCards = (): AnswerCard[] => [
   {
     title: 'Where he works',
     body:
-      'Available for weddings and events across mainland Spain, the Balearic Islands, Costa del Sol, Mallorca, Barcelona, Madrid and other wedding destinations in Spain, adapting each performance to the venue, date and celebration style.',
+      'Available for weddings and events across mainland Spain, the Balearic Islands, Costa del Sol, Mallorca, Barcelona, Madrid and other international wedding destinations, adapting each performance to the venue, date and celebration style.',
   },
   {
     title: 'Performance formats',
     body:
-      'Solo saxophone with backing tracks, coordination with wedding planners and venues, or a more powerful Sax + DJ format for the party, with sound equipment included.',
+      'Solo saxophone with backing tracks, coordination with wedding planners and venues, or a more powerful Sax + DJ format for the party, with sound equipment included. Sax + violin is also available on request.',
   },
   {
     title: 'How to request a quote',
@@ -614,12 +614,12 @@ const buildHomeFaqs = (): LandingFaq[] => [
   {
     question: 'Do you perform solo or with a DJ?',
     answer:
-      'Both options are possible. Benito can perform with backing tracks or coordinate with a DJ and the venue sound team for a more powerful party format.',
+      'Both options are possible. Benito can perform with backing tracks or coordinate with a DJ and the venue sound team for a more powerful party format. Sax + violin is also available on request.',
   },
   {
     question: 'Which areas do you cover?',
     answer:
-      'Benito is available for weddings and events in provincial capitals across mainland Spain and the Balearic Islands. The cities section links to the page for each area.',
+      'Benito is available for weddings and events in provincial capitals across mainland Spain and the Balearic Islands, and also travels to international destinations. The cities section links to the page for each area.',
   },
   {
     question: 'How do we request a quote?',
@@ -635,7 +635,7 @@ const buildCityTrustPoints = (location: LocationEntry) => {
     `Regular coverage in ${location.city} and nearby areas such as ${location.nearbyAreas.join(', ')}.`,
     `Flexible format for ceremony, cocktail hour, banquet, open bar and Sax + DJ in ${location.city}.`,
     `A proposal designed to adapt to ${profile.venueStyle}.`,
-    'Fluent in Spanish and English.',
+    'Speaks Spanish, English and French.',
   ];
 };
 
@@ -746,8 +746,8 @@ export const buildEnglishHomePageData = (): LandingPageData => ({
   trustPoints: [
     'More than 11 years of experience performing at weddings, private events and brand celebrations.',
     'Adaptable format for elegant weddings, destination weddings and Sax + DJ celebrations.',
-    'Available for weddings and events across mainland Spain and the Balearic Islands, depending on date and venue.',
-    'Fluent in Spanish and English.',
+    'Available for weddings and events across mainland Spain, the Balearic Islands and international destinations, depending on date and venue.',
+    'Speaks Spanish, English and French.',
   ],
   eventServicesEyebrow: 'Services',
   eventServicesTitle: 'Live saxophone for weddings and events',
