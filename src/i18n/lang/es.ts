@@ -193,7 +193,7 @@ export const es = {
       eyebrow: 'Sobre el músico',
       title: 'Benito González, saxofonista profesional',
       paragraphs: [
-        'Benito González García es saxofonista profesional con título de grado profesional por el Conservatorio de Lorca y más de 11 años tocando en directo, con más de 300 bodas y eventos. Trabaja desde Mazarrón (Murcia) y cubre bodas y eventos en la Península y Baleares.',
+        'Benito González García es saxofonista profesional con título de grado profesional por el Conservatorio de Lorca y más de 11 años tocando en directo, con más de 300 bodas y eventos. Trabaja desde Mazarrón (Murcia) y cubre bodas y eventos en la Península, Baleares y destinos internacionales.',
         'Además de bodas, ha tocado en hoteles de 4 y 5 estrellas como Higuerón Hotel, Curio Collection by Hilton (Benalmádena); Hotel Montera, Curio Collection by Hilton (Gran Vía), y Meliá Villaitana (Benidorm), en presentaciones de marca para Martin Miller’s Gin e IQOS y en fiestas privadas. Toca solo con bases, junto a DJ o con saxo con leds, con repertorio de jazz, house, afrohouse, EDM, pop y latino.',
       ],
       probodaPrefix: 'También ha creado ',

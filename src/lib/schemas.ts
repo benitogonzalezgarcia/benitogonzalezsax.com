@@ -75,7 +75,7 @@ export const buildPageSchemas = (
     url: absoluteUrl(isEnglish ? '/en' : '/'),
     email: BUSINESS.email,
     telephone: BUSINESS.phone,
-    knowsLanguage: ['es', 'en'],
+    knowsLanguage: ['es', 'en', 'fr'],
     knowsAbout: page.serviceTypes,
     alumniOf: {
       '@type': 'EducationalOrganization',
@@ -114,7 +114,7 @@ export const buildPageSchemas = (
       email: BUSINESS.email,
       serviceType: page.serviceTypes,
       knowsAbout: page.serviceTypes,
-      knowsLanguage: ['Spanish', 'English'],
+      knowsLanguage: ['Spanish', 'English', 'French'],
       address: {
         '@type': 'PostalAddress',
         addressLocality: BUSINESS.addressLocality,
@@ -127,7 +127,7 @@ export const buildPageSchemas = (
           contactType: 'sales',
           telephone: BUSINESS.phone,
           email: BUSINESS.email,
-          availableLanguage: ['es', 'en'],
+          availableLanguage: ['es', 'en', 'fr'],
         },
       ],
       areaServed,

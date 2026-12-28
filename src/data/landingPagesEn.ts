@@ -410,7 +410,9 @@ const sharedServiceTypes = ['Ceremony', 'Cocktail hour', 'Banquet', 'Open bar', 
 // Ranges mirror the Spanish sibling page, which shares the same zone prices.
 const buildPriceEstimateSentence = (rows: PriceRow[], place?: string) => {
   const { min, max, basicMax, premiumMin } = priceRange(rows);
-  return `As a guide, the Premium package is around ${eurosEn(premiumMin)}-${eurosEn(max)} and the Basic package around ${eurosEn(min)}-${eurosEn(basicMax)}, depending on the date and travel${place ? ` to ${place}` : ''}.`;
+  return place
+    ? `The Basic package ranges from ${eurosEn(min)} to ${eurosEn(basicMax)} and the Premium package from ${eurosEn(premiumMin)} to ${eurosEn(max)}, with travel to ${place} included.`
+    : `The Basic package starts at ${eurosEn(min)} and the Premium package at ${eurosEn(premiumMin)}, depending on the moment and the province.`;
 };
 
 const buildWeddingPacks = (rows: PriceRow[]): WeddingPack[] => {
@@ -567,7 +569,7 @@ const buildNearbyLinks = (location: LocationEntry): LandingLink[] => {
 
 const buildHomeAnswerCards = (): AnswerCard[] => [
   {
-    title: 'What Benito Gonzalez Sax offers',
+    title: 'What Benito González Sax offers',
     body:
       'Professional wedding entertainment and live saxophone for destination weddings, private events and celebrations, with formats for ceremony, cocktail hour, banquet, open bar and Sax + DJ sessions.',
   },
@@ -579,7 +581,7 @@ const buildHomeAnswerCards = (): AnswerCard[] => [
   {
     title: 'Performance formats',
     body:
-      'Solo saxophone with backing tracks, coordination with wedding planners and venues, or a more powerful Sax + DJ format for the party, with full sound equipment included when needed.',
+      'Solo saxophone with backing tracks, coordination with wedding planners and venues, or a more powerful Sax + DJ format for the party, with sound equipment included. Sax + violin is also available on request.',
   },
   {
     title: 'How to request a quote',
@@ -602,7 +604,7 @@ const buildHomeFaqs = (): LandingFaq[] => [
   {
     question: 'How much is a saxophonist for 1 hour in Spain?',
     answer:
-      'A one-hour performance depends on the date, city, travel, venue requirements and whether sound equipment is needed. The fastest way to receive an accurate price is to request a quote with the event location and schedule.',
+      'A one-hour performance depends on the date, city, travel and venue requirements. Sound equipment is always included. The fastest way to receive an accurate price is to request a quote with the event location and schedule.',
   },
   {
     question: 'Is saxophone appropriate for a wedding or event?',
@@ -612,12 +614,12 @@ const buildHomeFaqs = (): LandingFaq[] => [
   {
     question: 'Do you perform solo or with a DJ?',
     answer:
-      'Both options are possible. Benito can perform with backing tracks or coordinate with a DJ and the venue sound team for a more powerful party format.',
+      'Both options are possible. Benito can perform with backing tracks or coordinate with a DJ and the venue sound team for a more powerful party format. Sax + violin is also available on request.',
   },
   {
     question: 'Which areas do you cover?',
     answer:
-      'Benito is available for weddings and events in provincial capitals across mainland Spain and the Balearic Islands. The cities section links to the page for each area.',
+      'Benito is available for weddings and events in provincial capitals across mainland Spain and the Balearic Islands, and also travels to international destinations. The cities section links to the page for each area.',
   },
   {
     question: 'How do we request a quote?',
@@ -633,7 +635,7 @@ const buildCityTrustPoints = (location: LocationEntry) => {
     `Regular coverage in ${location.city} and nearby areas such as ${location.nearbyAreas.join(', ')}.`,
     `Flexible format for ceremony, cocktail hour, banquet, open bar and Sax + DJ in ${location.city}.`,
     `A proposal designed to adapt to ${profile.venueStyle}.`,
-    'Fluent in English and French.',
+    'Speaks Spanish, English and French.',
   ];
 };
 
@@ -642,7 +644,7 @@ const buildCityIntroParagraphs = (location: LocationEntry) => {
 
   return [
     `${profile.intro} ${profile.logistics}`,
-    `Benito Gonzalez has performed at more than 200 events and brings over 11 years of experience to weddings and private celebrations. ${profile.music}`,
+    `Benito González has performed at more than 300 weddings and events and brings over 11 years of experience to weddings and private celebrations. ${profile.music}`,
   ];
 };
 
@@ -661,7 +663,7 @@ const buildCityAnswerCards = (location: LocationEntry): AnswerCard[] => {
   return [
     {
       title: `What Benito offers in ${place}`,
-      body: `Professional live music and saxophone booking in ${place} for weddings, destination weddings and private events, with reliable communication, flexible formats and sound equipment included when needed.`,
+      body: `Professional live music and saxophone booking in ${place} for weddings, destination weddings and private events, with reliable communication, flexible formats and sound equipment included.`,
     },
     {
       title: `Where he works in ${location.province}`,
@@ -691,7 +693,7 @@ const buildCityFaqs = (location: LocationEntry): LandingFaq[] => {
     },
     {
       question: `How much is a saxophonist for 1 hour in ${place}?`,
-      answer: `A one-hour performance in ${place} depends on the date, venue, travel, setup requirements and whether sound equipment is needed. The best option is to request a quote with the event location and schedule.`,
+      answer: `A one-hour performance in ${place} depends on the date, venue, travel and setup requirements. Sound equipment is always included. The best option is to request a quote with the event location and schedule.`,
     },
     {
       question: `What is included in the wedding and event saxophonist service in ${place}?`,
@@ -727,25 +729,25 @@ export const buildEnglishHomePageData = (): LandingPageData => ({
     'Professional saxophonist in Spain for weddings, destination weddings and events. Live music booking for ceremony, cocktail hour, banquet and open bar.',
   canonicalPath: '/en',
   heroTitle: 'Saxophonist in Spain',
-  heroLabel: 'Benito Gonzalez Sax',
+  heroLabel: 'Benito González Sax',
   trustTitle: 'Why choose my services?',
   heroSummary: 'Live saxophone for weddings and events.',
   heroBody:
-    'Benito Gonzalez helps couples and event planners create an unforgettable celebration with professional live music and saxophone booking.',
+    'Benito González helps couples and event planners create an unforgettable celebration with professional live music and saxophone booking.',
   primaryCtaLabel: 'Request quote',
   primaryCtaHref: '#contact',
   secondaryCtaLabel: 'Watch videos',
   secondaryCtaHref: '#videos',
   introTitle: 'Live saxophone for weddings and events moments guests remember',
   introParagraphs: [
-    'Benito Gonzalez provides a sophisticated live soundtrack for destination weddings, private parties and corporate events in Spain, with a polished saxophone performance adapted to each setting.',
+    'Benito González provides a sophisticated live soundtrack for destination weddings, private parties and corporate events in Spain, with a polished saxophone performance adapted to each setting.',
     'Professional, reliable and easy to book from abroad, the service is designed for couples, planners and clients who want elegant wedding entertainment without logistical stress.',
   ],
   trustPoints: [
     'More than 11 years of experience performing at weddings, private events and brand celebrations.',
     'Adaptable format for elegant weddings, destination weddings and Sax + DJ celebrations.',
-    'Available for weddings and events across mainland Spain and the Balearic Islands, depending on date and venue.',
-    'Fluent in English and French.',
+    'Available for weddings and events across mainland Spain, the Balearic Islands and international destinations, depending on date and venue.',
+    'Speaks Spanish, English and French.',
   ],
   eventServicesEyebrow: 'Services',
   eventServicesTitle: 'Live saxophone for weddings and events',
@@ -819,7 +821,7 @@ export const buildEnglishCityPageData = (location: LocationEntry): LandingPageDa
         : `${place}, ${location.province}`,
     trustTitle: `Why choose my services in ${place}?`,
     heroSummary: 'Live saxophone for weddings and events.',
-    heroBody: `Benito Gonzalez offers professional live music and saxophone booking in ${place} for weddings, destination weddings and private events.`,
+    heroBody: `Benito González offers professional live music and saxophone booking in ${place} for weddings, destination weddings and private events.`,
     primaryCtaLabel: 'Check availability',
     primaryCtaHref: '#contact',
     secondaryCtaLabel: 'Watch videos',
@@ -841,7 +843,7 @@ export const buildEnglishCityPageData = (location: LocationEntry): LandingPageDa
       `Local coverage and nearby areas: ${location.nearbyAreas.join(', ')}.`,
     ],
     answerBlockTitle: `Why choose a saxophonist in ${place}`,
-    answerBlockIntro: `What Benito Gonzalez Sax offers in ${place}, how live saxophone can transform your wedding or event, how the service works and how to book.`,
+    answerBlockIntro: `What Benito González Sax offers in ${place}, how live saxophone can transform your wedding or event, how the service works and how to book.`,
     answerCards: buildCityAnswerCards(location),
     serviceTypes: sharedServiceTypes,
     packsTitle: `Wedding and event packages in ${place}`,
