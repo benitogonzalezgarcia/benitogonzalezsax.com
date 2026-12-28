@@ -28,7 +28,7 @@ const BASE_PRICES: PriceRow[] = [
   { id: 'banquete', moment: 'Banquete', duration: '~2 h', basic: 490, premium: 700 },
   { id: 'barraLibre', moment: 'Barra libre Saxo + DJ (DJ no incluido)', duration: 'En sets', basic: 550, premium: 950 },
   { id: 'ceremoniaCoctel', moment: 'Ceremonia + cóctel', basic: 599, premium: 780 },
-  { id: 'banqueteBarraLibre', moment: 'Banquete + barra libre', basic: 650, premium: 840 },
+  { id: 'banqueteBarraLibre', moment: 'Banquete + barra libre', basic: 650, premium: 1090 },
   { id: 'bodaCompleta', moment: 'Boda completa', basic: 999, premium: 1299 },
   { id: 'eventos', moment: 'Eventos y fiestas', duration: '~1,5 h', basic: 399, premium: 780 },
 ];
