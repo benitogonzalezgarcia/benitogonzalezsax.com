@@ -8,8 +8,9 @@ import LanguagePicker from '../ui/LanguagePicker.astro';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const pathname = Astro.url.pathname;
-const isLandingPage =
-  pathname !== '/politica-de-privacidad' && pathname !== '/en/privacy-policy';
+const isLandingPage = !['/politica-de-privacidad', '/en/privacy-policy', '/404'].includes(
+  pathname.replace(/\/$/, ''),
+);
 const navBase = isLandingPage ? pathname : getRouteForLanguage('/', lang);
 
 const navSections = [

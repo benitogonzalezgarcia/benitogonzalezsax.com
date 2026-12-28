@@ -2,11 +2,15 @@ import type { LandingPageData } from '../data/landingPages';
 import { getEnglishLocationName, type LocationEntry } from '../data/locations';
 import { en } from '../i18n/lang/en';
 import { es } from '../i18n/lang/es';
-import { BUSINESS, absoluteUrl } from './site';
+import { BUSINESS, OG_IMAGES, absoluteUrl } from './site';
 
 // One canonical id for the musician so every page's founder/employee link
 // resolves to the same entity instead of a per-URL duplicate.
 const PERSON_ID = absoluteUrl('/#benito-gonzalez');
+
+// One business for the whole site: city pages describe a Service it offers there,
+// not a separate business with an address or coordinates in that city.
+const BUSINESS_ID = absoluteUrl('/#business');
 
 export const buildPageSchemas = (
   page: LandingPageData,
@@ -20,33 +24,29 @@ export const buildPageSchemas = (
       : location.city
     : BUSINESS.addressLocality;
   const province = location?.province ?? BUSINESS.addressRegion;
-  const latitude = location?.latitude ?? BUSINESS.latitude;
-  const longitude = location?.longitude ?? BUSINESS.longitude;
+  const { hero } = isEnglish ? en : es;
 
-  const offerCatalog = {
-    '@type': 'OfferCatalog',
-    name: location
-      ? isEnglish
-        ? `Wedding saxophonist services in ${city}`
-        : `Servicios de saxo para bodas en ${city}`
-      : page.heroTitle,
-    itemListElement: page.serviceTypes.map((serviceType) => ({
-      '@type': 'Offer',
-      ...(location && {
-        areaServed: {
-          '@type': 'City',
-          name: city,
-        },
-      }),
-      itemOffered: {
-        '@type': 'Service',
-        name: location
-          ? `${serviceType} ${isEnglish ? 'in' : 'en'} ${city}`
-          : serviceType,
-        serviceType,
+  const offers = page.serviceTypes.map((serviceType) => ({
+    '@type': 'Offer',
+    ...(location && {
+      areaServed: {
+        '@type': 'City',
+        name: city,
       },
-    })),
-  };
+    }),
+    itemOffered: {
+      '@type': 'Service',
+      name: location
+        ? `${serviceType} ${isEnglish ? 'in' : 'en'} ${city}`
+        : serviceType,
+      serviceType,
+    },
+  }));
+
+  const businessAreaServed = [
+    { '@type': 'AdministrativeArea', name: 'Península' },
+    { '@type': 'AdministrativeArea', name: 'Illes Balears' },
+  ];
 
   const areaServed = location
     ? {
@@ -57,12 +57,7 @@ export const buildPageSchemas = (
           name: province,
         },
       }
-    : [
-        { '@type': 'AdministrativeArea', name: 'Península' },
-        { '@type': 'AdministrativeArea', name: 'Illes Balears' },
-      ];
-
-  const businessId = `${canonical}#business`;
+    : businessAreaServed;
 
   const person = {
     '@context': 'https://schema.org',
@@ -106,13 +101,13 @@ export const buildPageSchemas = (
     {
       '@context': 'https://schema.org',
       '@type': 'ProfessionalService',
-      '@id': businessId,
-      name: location ? `${BUSINESS.name} - ${page.heroTitle}` : BUSINESS.name,
-      url: canonical,
-      description: page.description,
+      '@id': BUSINESS_ID,
+      name: BUSINESS.name,
+      url: absoluteUrl('/'),
+      image: absoluteUrl(OG_IMAGES.es),
+      description: hero.description,
       telephone: BUSINESS.phone,
       email: BUSINESS.email,
-      serviceType: page.serviceTypes,
       knowsAbout: page.serviceTypes,
       knowsLanguage: ['Spanish', 'English', 'French'],
       address: {
@@ -130,13 +125,12 @@ export const buildPageSchemas = (
           availableLanguage: ['es', 'en', 'fr'],
         },
       ],
-      areaServed,
+      areaServed: businessAreaServed,
       geo: {
         '@type': 'GeoCoordinates',
-        latitude,
-        longitude,
+        latitude: BUSINESS.latitude,
+        longitude: BUSINESS.longitude,
       },
-      hasOfferCatalog: offerCatalog,
       founder: { '@id': PERSON_ID },
       employee: { '@id': PERSON_ID },
       award: BUSINESS.award,
@@ -153,15 +147,14 @@ export const buildPageSchemas = (
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
+      '@id': `${canonical}#service`,
       name: page.heroTitle,
+      description: page.description,
+      url: canonical,
       serviceType: page.serviceTypes,
-      provider: {
-        '@type': 'ProfessionalService',
-        name: BUSINESS.name,
-        url: canonical,
-      },
+      provider: { '@id': BUSINESS_ID },
       areaServed,
-      offers: offerCatalog.itemListElement,
+      offers,
     },
     {
       '@context': 'https://schema.org',

@@ -28,7 +28,7 @@ export const BUSINESS = {
   award: 'Wedding Awards 2026 - Bodas.net',
 };
 
-export const DEFAULT_OG_IMAGE = '/apple-touch-icon.png';
+export const OG_IMAGES = { es: '/og-es.jpg', en: '/og-en.jpg' } as const;
 
 export const absoluteUrl = (path: string) => new URL(path, SITE_URL).toString();
 

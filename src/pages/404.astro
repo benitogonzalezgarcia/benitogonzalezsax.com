@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/benito-saxofon-atardecer.jpg';
+import Footer from '../components/parts/Footer.astro';
+import Header from '../components/parts/Header.astro';
+import { useTranslations } from '../i18n/utils';
+import Layout from '../layouts/Layout.astro';
+import { BUSINESS } from '../lib/site';
+
+// Hosting serves this one file for every missing URL, /en included, so it
+// carries both languages.
+const es = useTranslations('es').notFound;
+const en = useTranslations('en').notFound;
+const button =
+  'inline-flex min-h-12 items-center justify-center rounded-full px-7 py-3 text-sm font-bold uppercase tracking-[0.08em] transition-colors';
+---
+
+<Layout title={es.metaTitle} description={es.description} lang="es" robots="noindex, follow">
+  <Header />
+
+  <main class="bg-gray-50 pb-16 pt-32 md:pt-40">
+    <div class="container mx-auto grid max-w-5xl items-center gap-10 px-4 md:grid-cols-2 md:gap-16">
+      <div>
+        <h1 class="text-4xl font-bold leading-tight text-primary md:text-5xl">{es.title}</h1>
+        <p class="mt-5 text-lg text-gray-700">{es.description}</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href="/" class={`${button} bg-accent text-gray-900 hover:bg-primary hover:text-white`}>{es.homeButton}</a>
+          <a href={BUSINESS.whatsappHref} class={`${button} border-2 border-primary text-primary hover:bg-primary hover:text-white`}>
+            {es.whatsappButton}
+          </a>
+        </div>
+        <p lang="en" class="mt-10 border-t border-gray-200 pt-6 text-gray-700">
+          {en.title}. {en.description}{' '}
+          <a href="/en" class="text-primary underline underline-offset-4">{en.homeButton}</a>
+        </p>
+      </div>
+
+      <Image
+        src={photo}
+        alt={es.imageAlt}
+        widths={[400, 640, 960]}
+        sizes="(min-width: 768px) 460px, 100vw"
+        loading="eager"
+        class="aspect-[4/5] w-full rounded-2xl object-cover object-top"
+      />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
