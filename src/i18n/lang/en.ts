@@ -39,7 +39,7 @@ export const en = {
   },
   hero: {
     title: 'Saxophone player for weddings and events',
-    subtitle: 'Benito Gonzalez Sax saxophonist specialized in weddings and events',
+    subtitle: 'Benito González Sax saxophonist specialized in weddings and events',
     description:
       'Professional saxophonist for weddings, events and celebrations in Murcia and throughout Spain.',
     contactButton: 'Contact',
@@ -170,19 +170,19 @@ export const en = {
       trustTitle: 'Why choose my services?',
       breadcrumbAriaLabel: 'Breadcrumb',
       stats: {
-        eventsValue: '+200',
-        eventsLine1: 'Events',
+        eventsValue: '+300',
+        eventsLine1: 'Weddings and events',
         eventsLine2: 'performed',
         experienceValue: '+11',
         experienceLine1: 'Years of',
         experienceLine2: 'experience',
-        satisfactionValue: '100%',
-        satisfactionLine1: 'Satisfied',
-        satisfactionLine2: 'clients',
+        satisfactionValue: '5★',
+        satisfactionLine1: 'Stars on',
+        satisfactionLine2: 'Google Maps',
       },
     },
     about: {
-      imageAlt: 'Benito Gonzalez wedding saxophonist',
+      imageAlt: 'Benito González wedding saxophonist',
       eyebrow: 'Your wedding and events saxophonist',
       demoVideoTitle: 'Wedding demo video',
     },
@@ -190,7 +190,7 @@ export const en = {
       eyebrow: 'About the musician',
       title: 'Who plays at your wedding',
       paragraphs: [
-        'Benito González García is a professional saxophonist with a grado profesional diploma from the Conservatorio de Lorca and more than 11 years of live performance. He is based in Mazarrón (Murcia) and covers weddings and events across mainland Spain and the Balearic Islands.',
+        'Benito González García is a professional saxophonist with a grado profesional diploma from the Conservatorio de Lorca and more than 11 years of live performance, with more than 300 weddings and events. He is based in Mazarrón (Murcia) and covers weddings and events across mainland Spain and the Balearic Islands.',
         'Alongside weddings, he has performed at 4- and 5-star hotels such as Higuerón Hotel, Curio Collection by Hilton (Benalmádena); Hotel Montera, Curio Collection by Hilton (Gran Vía); and Meliá Villaitana (Benidorm), at brand launches for Martin Miller’s Gin and IQOS, and at private parties. He plays solo over backing tracks, alongside a DJ, or with the LED saxophone, with a repertoire spanning jazz, house, afrohouse, EDM, pop and Latin.',
       ],
       probodaPrefix: 'He also created ',
