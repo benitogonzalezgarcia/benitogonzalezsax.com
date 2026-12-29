@@ -12,7 +12,9 @@ const { page } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
 const paragraphs = page.bio?.paragraphs ?? t.landing.bio.paragraphs;
 const isHome = page.type === 'home';
-const bioVenues = [...t.landing.bio.venues, ...(isHome ? t.landing.bio.homeVenues : [])];
+// These also show on the city page they link to, but on no other city page.
+const homeVenues = t.landing.bio.homeVenues.filter(({ href }) => isHome || href === page.canonicalPath);
+const bioVenues = [...t.landing.bio.venues, ...homeVenues];
 const venues = [...new Set([...(page.bio?.venues ?? []), ...bioVenues.map(({ name }) => name)])];
 // Homepage only: points Google from the homepage to the city page of each venue.
 const venueLinks = new Map(isHome ? bioVenues.map(({ name, href }) => [name, href]) : []);

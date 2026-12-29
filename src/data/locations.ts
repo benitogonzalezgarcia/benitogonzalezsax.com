@@ -2412,13 +2412,13 @@ const locationOverrides: Record<string, Partial<LocationEntry>> = {
     content: {
       trustPoints: [
         'Disponible para bodas en Valencia capital, la huerta y las comarcas, de Sagunto a Gandia, y en pueblos como L’Olleria o Godelleta.',
-        'En la provincia he tocado en celebraciones en L’Olleria y en Godelleta, además de otros eventos por toda España.',
+        'En la provincia he tocado en una boda en Jardines La Cartuja, en El Puig, y en celebraciones en L’Olleria y en Godelleta, además de otros eventos por toda España.',
         'Algunos espacios valencianos trabajan con su propia música. Hablo antes con ellos y con vuestro DJ para que el saxo sume y no choque con nadie.',
       ],
       bio: [
-        'En la provincia de Valencia ha tocado en L’Olleria, donde los amigos de los novios acabaron cantando y saltando con él, y en Godelleta, con todo el grupo bailando en una villa, además de otros eventos por toda España.',
+        'En la provincia de Valencia ha tocado en una boda en Jardines La Cartuja, en El Puig; en L’Olleria, donde los amigos de los novios acabaron cantando y saltando con él, y en Godelleta, con todo el grupo bailando en una villa, además de otros eventos por toda España.',
       ],
-      venues: [],
+      venues: ['Jardines La Cartuja, El Puig'],
       serviceDescription:
         'Una alquería entre naranjos, una masía donde los invitados se quedan a dormir o un edificio de la Ciudad de las Artes: en Valencia cabe una boda muy vuestra, con unos 128 invitados de media en las fincas. El saxo la llena de vida desde el aperitivo.',
       moments: [
