@@ -1195,7 +1195,7 @@ export const buildCityPageData = (location: LocationEntry): LandingPageData => {
   return {
     type: 'city',
     title: `Saxofonista en ${location.city} para bodas | Benito González Sax`,
-    description: `Saxofonista en directo para bodas y eventos en ${location.city}. Ceremonia desde ${euros(priceOf(priceRows, 'ceremonia').basic)}, cóctel ${euros(priceOf(priceRows, 'coctel').basic)} y boda completa ${euros(priceOf(priceRows, 'bodaCompleta').basic)}. Vídeos reales y 5★ en Google.`,
+    description: `Saxofonista en ${location.city} para bodas y eventos. Música en directo para ceremonia, cóctel, banquete y barra libre con presupuesto personalizado y cobertura en ${location.province}.`,
     canonicalPath: `/${location.slug}`,
     heroTitle: `Saxofonista para bodas en ${location.city}`,
     heroLabel:
