@@ -21,3 +21,22 @@ jobs:
           projectId: benitogonzalezsax
         env:
           FIREBASE_CLI_EXPERIMENTS: webframeworks
+      # IndexNow reaches Bing (ChatGPT, Copilot). A failed ping must not fail the deploy.
+      - name: Ping IndexNow
+        continue-on-error: true
+        shell: node {0}
+        run: |
+          const host = 'benitogonzalezsax.com';
+          const key = '384507078ef360c809624e0f1b91f7b8';
+          (async () => {
+            const sitemap = await fetch(`https://${host}/sitemap.xml`);
+            const urlList = [...(await sitemap.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+            if (!sitemap.ok || !urlList.length) throw new Error(`Sitemap unusable: HTTP ${sitemap.status}`);
+            const res = await fetch('https://api.indexnow.org/indexnow', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json; charset=utf-8' },
+              body: JSON.stringify({ host, key, urlList }),
+            });
+            if (!res.ok) throw new Error(`IndexNow: HTTP ${res.status} ${await res.text()}`);
+            console.log(`IndexNow: HTTP ${res.status}, ${urlList.length} URLs`);
+          })();
