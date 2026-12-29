@@ -226,7 +226,7 @@ export const es = {
         },
         {
           name: 'Larache Eventos, Los Ramos',
-          href: '/saxofonista-para-bodas-en-murcia',
+          href: null, // the homepage already ranks well for Murcia
         },
         {
           name: 'La Masía de Chencho, Elche',
@@ -235,6 +235,12 @@ export const es = {
         {
           name: 'Finca la Peraleña, Villanueva de Perales',
           href: '/saxofonista-para-bodas-en-madrid',
+        },
+      ],
+      homeVenues: [
+        {
+          name: 'Jardines La Cartuja, El Puig',
+          href: '/saxofonista-para-bodas-en-valencia',
         },
       ],
     },
