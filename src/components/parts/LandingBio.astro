@@ -11,7 +11,13 @@ interface Props {
 const { page } = Astro.props;
 const t = useTranslations(getLangFromUrl(Astro.url));
 const paragraphs = page.bio?.paragraphs ?? t.landing.bio.paragraphs;
-const venues = [...new Set([...(page.bio?.venues ?? []), ...t.landing.bio.venues])];
+const isHome = page.type === 'home';
+// These also show on the city page they link to, but on no other city page.
+const homeVenues = t.landing.bio.homeVenues.filter(({ href }) => isHome || href === page.canonicalPath);
+const bioVenues = [...t.landing.bio.venues, ...homeVenues];
+const venues = [...new Set([...(page.bio?.venues ?? []), ...bioVenues.map(({ name }) => name)])];
+// Homepage only: points Google from the homepage to the city page of each venue.
+const venueLinks = new Map(isHome ? bioVenues.map(({ name, href }) => [name, href]) : []);
 ---
 
 <section class="border-t border-gray-200 bg-white py-16">
@@ -45,7 +51,11 @@ const venues = [...new Set([...(page.bio?.venues ?? []), ...t.landing.bio.venues
         {venues.map((venue) => (
           <li class="flex gap-3">
             <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-accent"></span>
-            <span>{venue}</span>
+            <span>
+              {venueLinks.get(venue) ? (
+                <a href={venueLinks.get(venue)} class="text-primary underline underline-offset-4 hover:text-accent">{venue}</a>
+              ) : venue}
+            </span>
           </li>
         ))}
       </ul>
