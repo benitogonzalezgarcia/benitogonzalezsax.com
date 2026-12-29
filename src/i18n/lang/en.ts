@@ -205,13 +205,34 @@ export const en = {
       probodaSuffix: ', a wedding supplier directory that helps couples plan their big day.',
       venuesLabel: 'Venues he has performed at',
       venues: [
-        'Higuerón Hotel, Curio Collection by Hilton, Benalmádena',
-        'Hotel Montera, Curio Collection by Hilton, Gran Vía',
-        'Meliá Villaitana, Benidorm',
-        'Castell d’Empordà, La Bisbal d’Empordà',
-        'Larache Eventos, Los Ramos',
-        'La Masía de Chencho, Elche',
-        'Finca la Peraleña, Villanueva de Perales',
+        {
+          name: 'Higuerón Hotel, Curio Collection by Hilton, Benalmádena',
+          href: '/en/saxophonist-malaga',
+        },
+        {
+          name: 'Hotel Montera, Curio Collection by Hilton, Gran Vía',
+          href: '/en/saxophonist-madrid',
+        },
+        {
+          name: 'Meliá Villaitana, Benidorm',
+          href: '/en/saxophonist-alicante',
+        },
+        {
+          name: 'Castell d’Empordà, La Bisbal d’Empordà',
+          href: '/en/saxophonist-barcelona',
+        },
+        {
+          name: 'Larache Eventos, Los Ramos',
+          href: '/en/saxophonist-murcia',
+        },
+        {
+          name: 'La Masía de Chencho, Elche',
+          href: '/en/saxophonist-alicante',
+        },
+        {
+          name: 'Finca la Peraleña, Villanueva de Perales',
+          href: '/en/saxophonist-madrid',
+        },
       ],
     },
     eventServices: {
