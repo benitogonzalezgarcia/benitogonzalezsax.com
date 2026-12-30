@@ -10,7 +10,12 @@ function gtag(..._args: [command: 'event', name: string, params: Params]) {
   (w.dataLayer ??= []).push(arguments);
 }
 
-const track = (name: string, params: Params = {}) => gtag('event', name, params);
+// Previews and local copies share the live GA4 property: keep test clicks out.
+const isLiveSite = location.hostname === new URL(import.meta.env.SITE).hostname;
+
+const track = (name: string, params: Params = {}) => {
+  if (isLiveSite) gtag('event', name, params);
+};
 
 const getPlacement = (link: HTMLAnchorElement): string => {
   if (link.dataset.cta) return link.dataset.cta;
@@ -27,26 +32,43 @@ const getContactMethod = (link: HTMLAnchorElement): string | undefined => {
   if (link.protocol === 'mailto:') return 'email';
 };
 
+// Hash links and restored positions also scroll the page; only count the visitor's own.
+let isVisitorScrolling = false;
+
+for (const gesture of ['wheel', 'touchmove', 'keydown', 'pointerdown']) {
+  window.addEventListener(gesture, () => (isVisitorScrolling = true), { passive: true });
+}
+
 const trackLink = (link: HTMLAnchorElement) => {
   const method = getContactMethod(link);
 
   if (method) {
     track('contact_click', { label: method, placement: getPlacement(link) });
   } else if (link.hash && link.origin === location.origin) {
+    isVisitorScrolling = false;
     track('cta_click', { label: link.hash.slice(1), placement: getPlacement(link) });
   }
 };
 
-const trackOpening = (summary: HTMLElement) => {
-  const details = summary.parentElement;
-  if (!(details instanceof HTMLDetailsElement) || details.open) return;
+// Sections rendered open may still fire their first toggle after this runs.
+const openFromStart = new Set<EventTarget>(document.querySelectorAll('details[open]'));
 
-  if (details.id) {
-    track('section_open', { label: details.id });
+const trackOpening = ({ target }: Event) => {
+  if (!(target instanceof HTMLDetailsElement)) return;
+  if (openFromStart.delete(target) || !target.open) return;
+
+  const summary = target.querySelector('summary');
+
+  if (target.matches('[data-accordion-section]')) {
+    const title = summary?.querySelector('span')?.textContent?.trim();
+    track('section_open', { label: target.id || title || 'unknown' });
   } else {
-    track('faq_open', { label: (summary.textContent ?? '').trim().slice(0, 100) });
+    track('faq_open', { label: (summary?.textContent ?? '').trim().slice(0, 100) });
   }
 };
+
+// Unlike a click, toggle also covers sections opened by a button. It does not bubble.
+document.addEventListener('toggle', trackOpening, { capture: true });
 
 document.addEventListener(
   'click',
@@ -55,9 +77,6 @@ document.addEventListener(
 
     const link = event.target.closest('a');
     if (link) return trackLink(link);
-
-    const summary = event.target.closest('summary');
-    if (summary) return trackOpening(summary);
 
     const form = event.target.closest('[data-action="whatsapp"]')?.closest('form');
     if (form?.checkValidity()) track('form_send', { label: 'whatsapp' });
@@ -89,7 +108,8 @@ const trackScroll = () => {
   const percent = ((window.scrollY + window.innerHeight) / scrollHeight) * 100;
 
   while (pendingDepths.length && percent >= pendingDepths[0]) {
-    track('scroll_depth', { percent_scrolled: pendingDepths.shift()! });
+    const depth = pendingDepths.shift()!;
+    if (isVisitorScrolling) track('scroll_depth', { percent_scrolled: depth });
   }
 
   if (!pendingDepths.length) window.removeEventListener('scroll', trackScroll);
